@@ -1,4 +1,4 @@
-# C&B Cơ Bản: những gì đã chốt
+# Newbie C&B: những gì đã chốt
 
 Cập nhật: 27/11/2026
 
@@ -54,4 +54,5 @@ index.html        trang chính (giao diện, công cụ, điều hướng bằng
 lessons/p1..p7    nội dung bài học của từng phần, được trang chính tải về khi mở bài
 files/*.xlsx      7 bộ đề Excel
 ```
+Web: https://newbie-cb.vercel.app
 Bản xem trước trên Claude (riêng tư): https://claude.ai/artifact/85qAb12BTnmnvkgMnS1dXQ

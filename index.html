@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>C&amp;B Cơ Bản</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=JetBrains+Mono:wght@400;500;600&family=STIX+Two+Text:ital,wght@0,400;0,500;1,400&display=swap">
+<style>
+/* Layout: sổ lương — giấy trắng lạnh, mực xanh chữ ký, dấu đỏ chỉ dùng một chỗ; con số in mono như phiếu lương, công thức in font toán */
+:root{
+  --bg:#f2f4f7; --surface:#ffffff; --surface-2:#e9edf3; --line:#d9dfe8; --line-2:#c2cad8;
+  --fg:#141b2d; --muted:#586278; --accent:#2440b3; --accent-ink:#1b3192; --accent-soft:#e5eafb; --on-accent:#ffffff;
+  --stamp:#c0262d;
+  --warn:#8a5a00; --warn-soft:#fbf1dc; --ok:#1d7a3e; --bad:#b3261e; --bad-soft:#fbe5e3;
+  --xl:#1d6b3f; --xl-soft:#e8f3ec;
+  --c1:#257de0; --c2:#f47230; --c3:#00b894; --c4:#f2a600; --c5:#ee7fac; --c6:#008a17;
+  --seg-light:#141b2d;
+  --shadow:0 1px 2px rgba(20,27,45,.05),0 10px 28px rgba(20,27,45,.08);
+  --f-display:"Bricolage Grotesque","Be Vietnam Pro",system-ui,sans-serif;
+  --f-body:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-num:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --f-math:"STIX Two Text","Cambria Math","Times New Roman",serif;
+  --r:6px; --r-lg:14px;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --bg:#0e121d; --surface:#151a28; --surface-2:#1c2233; --line:#283047; --line-2:#36405c;
+  --fg:#e8ecf5; --muted:#9aa4ba; --accent:#93a6ff; --accent-ink:#b4c2ff; --accent-soft:#1e2748; --on-accent:#0e1430;
+  --stamp:#f0646a;
+  --warn:#f0b75c; --warn-soft:#33270f; --ok:#6fd18f; --bad:#ff8a80; --bad-soft:#3a1d1b;
+  --xl:#5fc68a; --xl-soft:#13281d;
+  --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23;
+  --seg-light:#0e1430;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.4); color-scheme:dark }}
+:root[data-theme="dark"]{
+  --bg:#0e121d; --surface:#151a28; --surface-2:#1c2233; --line:#283047; --line-2:#36405c;
+  --fg:#e8ecf5; --muted:#9aa4ba; --accent:#93a6ff; --accent-ink:#b4c2ff; --accent-soft:#1e2748; --on-accent:#0e1430;
+  --stamp:#f0646a;
+  --warn:#f0b75c; --warn-soft:#33270f; --ok:#6fd18f; --bad:#ff8a80; --bad-soft:#3a1d1b;
+  --xl:#5fc68a; --xl-soft:#13281d;
+  --c1:#338ced; --c2:#e76624; --c3:#00a888; --c4:#d28e05; --c5:#e24d8b; --c6:#0aac23;
+  --seg-light:#0e1430;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 12px 30px rgba(0,0,0,.4); color-scheme:dark }
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+a{color:var(--accent);text-underline-offset:3px}
+h1,h2,h3{font-family:var(--f-display);line-height:1.2;text-wrap:balance;margin:0;font-weight:700;letter-spacing:-.015em}
+h1{font-size:clamp(1.9rem,4vw,2.6rem);font-weight:750}
+h2{font-size:1.4rem;margin-top:2.6rem;scroll-margin-top:84px}
+h3{font-size:1.1rem;margin-top:1.6rem}
+p{margin:.65rem 0}
+ul,ol{padding-left:1.3rem;margin:.65rem 0}
+li{margin:.3rem 0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.num{font-family:var(--f-num);font-variant-numeric:tabular-nums}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ===== Đầu trang ===== */
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--surface)}
+.site-head{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--surface) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head-in{max-width:1240px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--fg);font-family:var(--f-display);font-weight:750;font-size:1.15rem;letter-spacing:-.01em}
+.brand-mark{width:36px;height:36px;border:2px solid var(--stamp);border-radius:50%;color:var(--stamp);display:grid;place-items:center;font-family:var(--f-num);font-size:.62rem;font-weight:600;transform:rotate(-8deg);box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px color-mix(in srgb,var(--stamp) 55%,transparent)}
+.topnav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.topnav a{position:relative;padding:8px 0;text-decoration:none;color:var(--muted);font-weight:500;font-size:.94rem}
+.topnav a:hover{color:var(--fg)}
+.topnav a.active{color:var(--fg);font-weight:600}
+.topnav a.active::after{content:"";position:absolute;left:0;right:0;bottom:-13px;height:2px;background:var(--accent)}
+.hsearch{margin-left:auto;display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:var(--r);padding:7px 12px;min-width:260px;color:var(--muted)}
+.hsearch input[type=search]{border:0;box-shadow:none;border-radius:0;background:transparent;font:inherit;font-size:.9rem;color:var(--fg);outline:none;width:100%;padding:0}
+.hsearch:focus-within{border-color:var(--accent)}
+.btn.menu-btn{display:none}
+@media (max-width:980px){
+  .btn.menu-btn{display:inline-flex;margin-left:auto;min-height:40px;align-items:center}
+  .topnav{display:none;width:100%;flex-direction:column;order:4;gap:0}
+  .topnav.open{display:flex}
+  .topnav a{padding:10px 0;border-top:1px solid var(--line)}
+  .topnav a.active::after{display:none}
+  .topnav a.active{color:var(--accent)}
+  .hsearch{order:3;width:100%;margin-left:0;min-width:0}
+}
+
+.main{min-width:0;padding-block:40px 80px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.page{max-width:900px;margin:0 auto}
+.page.wide{max-width:1240px}
+.btn{font:inherit;font-weight:600;font-size:.94rem;border:1px solid var(--line-2);background:var(--surface);color:var(--fg);border-radius:var(--r);padding:9px 16px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px;line-height:1.35;transition:border-color .15s,background .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent)}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.btn.primary:hover{background:var(--accent-ink);border-color:var(--accent-ink);color:var(--on-accent)}
+
+.eyebrow{font-family:var(--f-num);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;font-weight:500;color:var(--muted)}
+.page > .eyebrow + h1{margin-top:8px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;color:var(--muted);margin:.6rem 0 1.2rem}
+.lead{font-size:1.1rem;color:var(--muted);max-width:62ch}
+.loading{color:var(--muted);padding:40px 0}
+.empty{padding:16px;color:var(--muted)}
+.foot{margin-top:3.5rem;padding-top:16px;border-top:1px solid var(--line);font-size:.82rem;color:var(--muted)}
+
+/* ===== Khối nội dung trong bài ===== */
+.tldr{border-top:2px solid var(--fg);border-bottom:1px solid var(--line);padding:14px 0;margin:0 0 1.6rem;font-size:1.02rem}
+.tldr strong{display:block;font-family:var(--f-num);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.toc{border-left:2px solid var(--line);padding:2px 0 2px 14px;margin:1rem 0 1.4rem}
+.toc-title{font-family:var(--f-num);font-size:.7rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.toc button{display:block;font:inherit;font-size:.92rem;background:none;border:0;padding:3px 0;color:var(--accent);cursor:pointer;text-align:left}
+.toc button:hover{text-decoration:underline}
+.note{border-radius:var(--r);padding:12px 16px;margin:1.1rem 0;font-size:.95rem}
+.note.warn{background:var(--warn-soft);border-left:3px solid var(--warn)}
+.note.warn b:first-child{color:var(--warn)}
+.note.info{background:var(--accent-soft);border-left:3px solid var(--accent)}
+.remember{position:relative;border:1.5px solid var(--fg);border-radius:var(--r);padding:18px 20px 16px;margin:2.4rem 0 0}
+.remember strong{position:absolute;top:-.7em;left:14px;background:var(--surface);padding:0 8px;font-family:var(--f-num);font-size:.72rem;font-weight:600;text-transform:uppercase;letter-spacing:.1em;color:var(--fg)}
+.table-wrap{overflow-x:auto;margin:1.1rem 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{background:var(--surface-2);font-weight:600;font-size:.8rem;color:var(--muted);text-transform:none}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-family:var(--f-num);font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.law{display:inline-block;font-family:var(--f-num);font-size:.72rem;font-weight:500;padding:2px 8px;border-radius:4px;background:var(--surface-2);border:1px solid var(--line);color:var(--muted);margin:2px 4px 2px 0}
+a.law{text-decoration:none;color:var(--accent);border-color:color-mix(in srgb,var(--accent) 30%,var(--line))}
+a.law:hover{background:var(--accent-soft)}
+a.lawlink{text-decoration:underline;text-decoration-style:dotted;text-underline-offset:3px}
+.pill{display:inline-block;font-family:var(--f-num);font-size:.72rem;font-weight:500;padding:2px 8px;border-radius:4px;white-space:nowrap}
+.pill.now{background:var(--accent-soft);color:var(--accent)}
+.pill.soon{background:var(--warn-soft);color:var(--warn)}
+/* công thức: font toán học */
+.formula{font-family:var(--f-math);font-size:1.12rem;font-variant-numeric:lining-nums tabular-nums;background:var(--surface-2);border-radius:var(--r);padding:12px 18px;overflow-x:auto;margin:.9rem 0;letter-spacing:.005em}
+.formula i,.formula em,.formula var{font-style:italic}
+.example{border:1px dashed var(--line-2);border-radius:var(--r);padding:14px 18px;margin:1.1rem 0}
+.example > b:first-child{display:block;font-family:var(--f-num);font-size:.7rem;font-weight:500;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);margin-bottom:4px}
+.case{border-left:2px solid var(--accent);padding:4px 0 4px 18px;margin:1.3rem 0}
+.case > b:first-child{display:block;margin-bottom:4px;font-family:var(--f-display);font-size:1.02rem}
+.steps{list-style:none;padding:0;counter-reset:s;display:grid;gap:12px}
+.steps li{counter-increment:s;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;align-items:start;margin:0}
+.steps li::before{content:counter(s,decimal-leading-zero);font-family:var(--f-num);font-size:.8rem;color:var(--accent);border-top:2px solid var(--accent);padding-top:3px}
+.pager{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:3rem;padding-top:1.4rem;border-top:1px solid var(--line)}
+.pager a{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;padding:11px 20px;min-height:46px;border-radius:var(--r);border:1px solid var(--line-2);color:var(--fg);background:var(--surface)}
+.pager a:hover{border-color:var(--accent);color:var(--accent)}
+.pager a.nx{margin-left:auto;background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.pager a.nx:hover{background:var(--accent-ink);color:var(--on-accent)}
+
+/* hộp file Excel */
+.xlsx{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:start;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface);padding:16px 18px;margin:1.4rem 0}
+.xlsx-ico{width:42px;height:42px;border-radius:8px;background:var(--xl);color:var(--surface);display:grid;place-items:center;font-family:var(--f-num);font-weight:600;font-size:.66rem;letter-spacing:.04em}
+.xlsx b{display:block;font-family:var(--f-display);font-size:1.05rem}
+.xlsx p{margin:.2rem 0 .7rem;font-size:.92rem;color:var(--muted)}
+.xlsx .acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.xlsx .btn.primary{background:var(--xl);border-color:var(--xl);color:var(--surface);font-family:var(--f-num);font-size:.8rem;font-weight:500}
+.xlsx .btn.primary:hover{filter:brightness(1.08)}
+.xlsx .msg{font-size:.85rem;color:var(--muted)}
+
+/* ===== Trang chủ ===== */
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr);gap:56px;align-items:center;padding-bottom:44px}
+@media (max-width:900px){.hero{grid-template-columns:1fr;gap:36px}}
+.hero h1{font-size:clamp(2.3rem,5.4vw,4rem);font-weight:780;line-height:1.02;letter-spacing:-.035em;margin:14px 0 18px;max-width:14ch}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.hero .lead{margin:0 0 24px}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px}
+.specimen{position:relative;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);padding:22px 24px 20px;transform:rotate(1.2deg);font-size:.88rem}
+.specimen::before,.specimen::after{content:"";position:absolute;left:10px;right:10px;height:8px;background:radial-gradient(circle at 5px 4px,var(--bg) 3px,transparent 3.5px) 0 0/12px 8px repeat-x}
+.specimen::before{top:-4px}.specimen::after{bottom:-4px}
+@media (prefers-reduced-motion:no-preference){.specimen{transition:transform .3s ease}.specimen:hover{transform:rotate(0)}}
+.sp-head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-bottom:12px;margin-bottom:8px;border-bottom:1px dashed var(--line-2)}
+.sp-head b{font-family:var(--f-display);font-size:1.05rem}
+.sp-head span{font-family:var(--f-num);font-size:.7rem;color:var(--muted);text-align:right}
+.sp-row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}
+.sp-row span:last-child{font-family:var(--f-num);font-variant-numeric:tabular-nums;white-space:nowrap}
+.sp-row.sub{color:var(--muted);font-size:.8rem}
+.sp-net{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:10px;padding-top:12px;border-top:2px solid var(--fg)}
+.sp-net span:first-child{font-weight:600}
+.sp-net span:last-child{font-family:var(--f-num);font-size:1.55rem;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.sp-foot{margin-top:10px;font-size:.75rem;color:var(--muted)}
+.sp-stamp{position:absolute;left:44%;top:46%;border:2px solid var(--stamp);color:var(--stamp);font-family:var(--f-num);font-weight:600;font-size:.72rem;letter-spacing:.14em;padding:5px 10px;border-radius:4px;transform:rotate(-12deg);opacity:.8;pointer-events:none}
+
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2);margin-bottom:56px}
+@media (max-width:760px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fact{padding:16px 18px 16px 0;min-width:0}
+.fact + .fact{padding-left:18px;border-left:1px solid var(--line)}
+@media (max-width:760px){.fact:nth-child(3){padding-left:0;border-left:0}.fact:nth-child(n+3){border-top:1px solid var(--line)}}
+.fact .k{font-size:.8rem;color:var(--muted)}
+.fact .v{font-family:var(--f-num);font-size:clamp(1.25rem,2.6vw,1.6rem);font-weight:500;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin:2px 0}
+.fact .s{font-family:var(--f-num);font-size:.68rem;color:var(--muted)}
+
+.home-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:48px;align-items:start}
+@media (max-width:1000px){.home-grid{grid-template-columns:1fr}}
+.sec-h{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:8px 20px;margin-bottom:16px}
+.sec-h h2{margin:0;font-size:1.7rem}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:28px}
+.chip{font:inherit;font-size:.86rem;font-weight:500;padding:6px 12px;min-height:36px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.chip:hover{border-color:var(--line-2);color:var(--fg)}
+.chip[aria-pressed="true"]{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.part-sec{margin-bottom:10px;scroll-margin-top:96px}
+.part-h{display:grid;grid-template-columns:84px minmax(0,1fr) 28px;gap:4px 16px;align-items:baseline;padding:14px 0 12px;border-bottom:2px solid var(--fg);cursor:pointer;list-style:none}
+.part-h::-webkit-details-marker{display:none}
+.part-h::after{content:"";grid-column:3;grid-row:1/3;align-self:center;justify-self:end;width:9px;height:9px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.part-sec[open] > .part-h::after{transform:rotate(-135deg) translateY(-3px)}
+.part-sec:not([open]) > .part-h{border-bottom:1px solid var(--line-2)}
+.part-h:hover h3{color:var(--accent)}
+.part-h:hover::after{border-color:var(--accent)}
+.part-sec[open]{margin-bottom:32px}
+.part-no{font-family:var(--f-num);font-size:.75rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+.part-h h3{margin:0;font-size:1.35rem}
+.part-h p{grid-column:2;margin:0;font-size:.9rem;color:var(--muted)}
+.lrows{list-style:none;margin:0 0 0 22px;padding:0 0 0 18px;border-left:1px solid var(--line)}
+.lrows li{margin:0;border-bottom:1px solid var(--line)}
+.lrow{display:grid;grid-template-columns:44px minmax(0,1fr) 170px 52px;gap:16px;align-items:center;padding:14px 0;text-decoration:none;color:var(--fg)}
+.lrow .ln{font-family:var(--f-num);font-size:.85rem;color:var(--muted)}
+.lrow .lt b{display:block;font-weight:600;line-height:1.35}
+.lrow .lt small{display:block;font-size:.86rem;color:var(--muted);line-height:1.45;margin-top:2px}
+.lrow .lk{text-align:right;min-width:0}
+.lrow .lk small{display:block;font-size:.72rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .lk b{display:block;font-family:var(--f-num);font-weight:500;font-size:.95rem;white-space:nowrap}
+.lrow .lm{font-family:var(--f-num);font-size:.72rem;color:var(--muted);text-align:right}
+.lrow:hover .lt b{color:var(--accent)}
+.lrow:hover .ln{color:var(--accent)}
+.lrow.kt .lt b{font-weight:500;color:var(--muted)}
+.lrow.kt .ln{color:var(--stamp)}
+@media (max-width:640px){
+  .part-h{grid-template-columns:minmax(0,1fr) 24px}.part-h p{grid-column:1}.part-h::after{grid-column:2}
+  .lrows{margin-left:6px;padding-left:12px}
+  .lrow{grid-template-columns:44px minmax(0,1fr) auto;gap:4px 12px;align-items:start}
+  .lrow .lk{grid-column:2;text-align:left;display:flex;gap:6px;align-items:baseline}
+  .lrow .lk small{order:1}
+  .lrow .lm{grid-column:3;grid-row:1}
+}
+.empty-grid{padding:28px 0;color:var(--muted);border-top:2px solid var(--fg)}
+
+.home-side{display:flex;flex-direction:column;gap:28px;position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);max-height:calc(100vh - 104px);overflow:auto;scrollbar-width:thin}
+@media (max-width:1000px){.home-side{position:static;max-height:none;overflow:visible}}
+.prow{display:flex;gap:12px;align-items:center;width:100%;font:inherit;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:var(--fg);padding:10px 0;cursor:pointer}
+.prow:last-child{border-bottom:0}
+.ptile{flex:0 0 auto;width:40px;height:40px;border:1px solid var(--line-2);border-radius:var(--r);display:grid;place-items:center;font-family:var(--f-num);font-size:.95rem;color:var(--muted);background:var(--surface)}
+.pinfo{display:flex;flex-direction:column;gap:1px;min-width:0}
+.pinfo b{font-weight:600;font-size:.93rem;line-height:1.3}
+.pinfo span{font-size:.76rem;color:var(--muted)}
+.prow:hover .pinfo b,.prow:hover .ptile{color:var(--accent);border-color:var(--accent)}
+.prow.on .ptile{background:var(--fg);border-color:var(--fg);color:var(--bg)}
+.sbox h2{margin:0 0 12px;font-family:var(--f-num);font-size:.72rem;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);padding-bottom:8px;border-bottom:1px solid var(--line)}
+.cta{background:var(--fg);color:var(--bg);border-radius:var(--r-lg);padding:22px}
+.cta b{display:block;font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin-bottom:8px}
+.cta p{margin:0 0 16px;font-size:.9rem;color:color-mix(in srgb,var(--bg) 72%,var(--fg))}
+.cta-list{display:flex;flex-wrap:wrap;gap:4px;margin:0 0 16px;padding:0;list-style:none}
+.cta-list li{margin:0;font-family:var(--f-num);font-size:.7rem;padding:3px 7px;border:1px solid color-mix(in srgb,var(--bg) 30%,var(--fg));border-radius:4px}
+.cta .btn{background:var(--bg);color:var(--fg);border-color:var(--bg)}
+.cta .btn:hover{background:var(--surface);color:var(--accent)}
+.side-list{display:flex;flex-direction:column}
+.side-list a{display:flex;gap:10px;padding:8px 0;text-decoration:none;color:var(--fg);font-size:.93rem;line-height:1.4;border-bottom:1px solid var(--line)}
+.side-list a:last-child{border-bottom:0}
+.side-list a:hover{color:var(--accent)}
+.side-list a .n{font-family:var(--f-num);font-size:.8rem;color:var(--muted);min-width:28px;padding-top:2px}
+.side-list a.cur{color:var(--accent);font-weight:600}
+.side-list a.cur .n{color:var(--accent)}
+
+/* ===== Gross – Net ===== */
+.calc{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px;align-items:start;margin-top:1.6rem}
+@media (max-width:760px){.calc{grid-template-columns:1fr}}
+.form{display:grid;gap:18px}
+.field{display:grid;gap:6px}
+.field label{font-size:.86rem;font-weight:600}
+.field small{color:var(--muted);font-size:.78rem}
+input[type=text],input[type=search],select{font:inherit;width:100%;padding:10px 12px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--fg)}
+#gross,#insured{font-family:var(--f-num);font-size:1.15rem;font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.seg{display:inline-flex;flex-wrap:wrap;gap:0;border:1px solid var(--line-2);border-radius:var(--r);overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:.86rem;padding:8px 14px;border:0;border-right:1px solid var(--line);background:transparent;color:var(--fg);cursor:pointer}
+.seg button:last-child{border-right:0}
+.seg button[aria-pressed="true"]{background:var(--fg);color:var(--bg);font-weight:600}
+.check{display:flex;gap:8px;align-items:center;font-size:.9rem}
+.slip{background:var(--surface);border:1px solid var(--line);border-radius:4px;box-shadow:var(--shadow);overflow:hidden}
+.slip-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:16px 20px;border-bottom:1px dashed var(--line-2);font-size:.8rem;color:var(--muted)}
+.slip-head b{color:var(--fg);font-family:var(--f-display);font-size:1.05rem}
+.slip-row{display:flex;justify-content:space-between;gap:12px;padding:6px 20px;font-size:.92rem}
+.slip-row span:last-child{font-family:var(--f-num);font-size:.88rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.slip-row.minus span:last-child{color:var(--fg)}
+.slip-row.sub{color:var(--muted);font-size:.82rem;padding-top:2px;padding-bottom:2px;padding-left:34px}
+.slip-row.sub span:last-child{font-size:.8rem}
+.slip-row.total{border-top:1px solid var(--line);font-weight:600;margin-top:4px;padding-top:10px}
+.slip-net{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:10px 20px 4px;padding:14px 0;border-top:2px solid var(--fg);border-bottom:2px solid var(--fg)}
+.slip-net span:first-child{font-weight:600}
+.slip-net span:last-child{font-family:var(--f-num);font-size:1.7rem;font-weight:600;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.slip-sec{font-family:var(--f-num);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding:14px 20px 4px}
+.slip-er{border-top:1px dashed var(--line-2);margin-top:10px;padding-bottom:10px;background:var(--surface-2)}
+
+/* quiz trong bài */
+.q{border-top:1px solid var(--line);padding:18px 0;margin:0}
+.q h3{margin:0 0 12px;font-family:var(--f-body);font-size:1rem;font-weight:600;letter-spacing:0}
+.q .opts{display:grid;gap:8px}
+.q .opt{font:inherit;font-size:.95rem;text-align:left;padding:10px 14px;border-radius:var(--r);border:1px solid var(--line-2);background:var(--surface);color:var(--fg);cursor:pointer}
+.q .opt:hover:not(:disabled){border-color:var(--accent)}
+.q .opt.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 12%,var(--surface))}
+.q .opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.q .opt:disabled{cursor:default}
+.q .why{margin-top:10px;font-size:.9rem;color:var(--muted)}
+.score{position:sticky;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;background:var(--fg);color:var(--bg);border-radius:var(--r);padding:10px 14px;box-shadow:var(--shadow);margin-top:16px}
+.score b{font-family:var(--f-num);font-size:1.15rem;font-variant-numeric:tabular-nums}
+.score .meta{color:inherit;opacity:.7}
+.score .btn{background:transparent;color:inherit;border-color:currentColor}
+
+/* từ điển */
+.search{margin:1.4rem 0}
+.gl{border-top:2px solid var(--fg)}
+.gl-item{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:4px 24px;padding:14px 0;border-bottom:1px solid var(--line)}
+@media (max-width:640px){.gl-item{grid-template-columns:1fr}}
+.gl-item .en{font-family:var(--f-display);font-weight:650}
+.gl-item .vi{display:block;color:var(--accent);font-weight:500;font-size:.92rem}
+.gl-item p{margin:0;font-size:.92rem;color:var(--muted)}
+
+/* ===== Hình minh họa ===== */
+.fig{margin:1.6rem 0;padding:18px 20px;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--surface)}
+.fig-title{font-family:var(--f-display);font-weight:650;font-size:1rem;margin-bottom:14px}
+.fig figcaption{margin-top:12px;font-size:.86rem;color:var(--muted)}
+.st-row{margin:10px 0 16px}
+.st-label{display:flex;justify-content:space-between;gap:10px;font-size:.88rem;font-weight:600;margin-bottom:6px}
+.st-label span:last-child{font-family:var(--f-num);font-size:.82rem;font-variant-numeric:tabular-nums;color:var(--muted);font-weight:400}
+.st-bar{display:flex;height:28px;border-radius:4px;overflow:hidden;background:var(--surface-2)}
+.st-seg{display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--f-num);font-size:.72rem;white-space:nowrap;overflow:hidden;min-width:3px;border-right:2px solid var(--surface)}
+.st-seg:last-child{border-right:0}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;margin-top:8px;font-size:.8rem;color:var(--muted)}
+.legend i{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:5px;vertical-align:0}
+.legend b{color:var(--fg);font-family:var(--f-num);font-weight:500;font-size:.78rem;font-variant-numeric:tabular-nums}
+.k1{background:var(--c1)}.k2{background:var(--c2)}.k3{background:var(--c3)}.k4{background:var(--c4)}.k5{background:var(--c5)}.k6{background:var(--c6)}
+.st-seg.k2,.st-seg.k3,.st-seg.k4,.st-seg.k5,.rg-mark b.k2,.rg-mark b.k3,.rg-mark b.k4,.rg-mark b.k5{color:#141b2d}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .st-seg,:root:not([data-theme="light"]) .rg-mark b{color:#0e121d}}
+:root[data-theme="dark"] .st-seg,:root[data-theme="dark"] .rg-mark b{color:#0e121d}
+.rg{position:relative;height:96px;margin:6px 4px 4px}
+.rg-track{position:absolute;left:0;right:0;top:40px;height:12px;border-radius:2px;background:var(--surface-2)}
+.rg-band{position:absolute;top:40px;height:12px}
+.rg-tick{position:absolute;top:30px;height:32px;border-left:1.5px solid var(--fg)}
+.rg-tl{position:absolute;top:66px;transform:translateX(-50%);font-family:var(--f-num);font-size:.68rem;color:var(--muted);white-space:nowrap;text-align:center;line-height:1.3}
+.rg-mark{position:absolute;top:4px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center}
+.rg-mark b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;color:#fff;font-family:var(--f-num);font-size:.7rem;font-weight:500}
+.rg-mark i{width:2px;height:14px;background:currentColor}
+.vb{display:flex;align-items:flex-end;gap:6px;height:190px;position:relative;padding-top:18px;border-bottom:1px solid var(--line-2)}
+.vb-col{flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.vb-bar{width:100%;max-width:44px;border-radius:2px 2px 0 0;min-height:2px}
+.vb-val{font-family:var(--f-num);font-size:.64rem;color:var(--muted);font-variant-numeric:tabular-nums;margin-bottom:3px;white-space:nowrap}
+.vb-x{display:flex;gap:6px}
+.vb-x span{flex:1 1 0;min-width:0;text-align:center;font-size:.7rem;color:var(--muted);padding-top:5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.vb-ref{position:absolute;left:0;right:0;border-top:1.5px dashed var(--fg);opacity:.7}
+.vb-ref span{position:absolute;right:0;top:-18px;font-family:var(--f-num);font-size:.66rem;background:var(--surface);padding:0 4px;color:var(--fg)}
+.fl{display:grid;grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr) 24px minmax(0,1fr);gap:8px;align-items:center}
+.fl-col{display:grid;gap:6px}
+.fl-h{font-family:var(--f-num);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted)}
+.fl-i{border:1px solid var(--line);border-radius:var(--r);padding:7px 10px;font-size:.85rem;background:var(--bg)}
+.fl-i small{display:block;color:var(--muted);font-size:.75rem}
+.fl-mid .fl-i{border-color:var(--accent);background:var(--accent-soft)}
+.fl-ar{text-align:center;color:var(--muted);font-size:1.1rem}
+@media (max-width:640px){.fl{grid-template-columns:1fr}.fl-ar{transform:rotate(90deg)}}
+.tl{display:flex;flex-wrap:wrap;align-items:stretch;gap:8px}
+.tl-i{flex:1 1 150px;min-width:0;border-top:4px solid var(--c1);padding:8px 2px 4px;font-size:.86rem;position:relative}
+.tl-i b{display:block;font-family:var(--f-num);font-size:.68rem;font-weight:500;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:2px}
+.tl-i small{display:block;margin-top:4px;font-weight:600}
+.tl.v{flex-direction:column}
+.tl.v .tl-i{flex:none}
+
+/* ===== Trang bài học ===== */
+.crumbs{font-size:.85rem;color:var(--muted);margin-bottom:20px;display:flex;flex-wrap:wrap;gap:8px}
+.crumbs a{color:var(--muted);text-decoration:none}
+.crumbs a:hover{color:var(--accent)}
+.lesson-wrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:48px;align-items:start}
+@media (max-width:1000px){.lesson-wrap{grid-template-columns:1fr}}
+.lesson-main{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg)}
+.lesson-cover{padding:36px 44px 30px;display:flex;flex-wrap:wrap;gap:28px;align-items:flex-end;justify-content:space-between;border-bottom:1px solid var(--line)}
+.lesson-cover .cover-txt{flex:1 1 340px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.cover-chip{align-self:flex-start;font-family:var(--f-num);font-size:.72rem;letter-spacing:.06em;color:var(--muted);text-transform:uppercase}
+.lesson-cover h1{margin:0;display:flex;flex-direction:column;font-size:clamp(2rem,4vw,3rem);font-weight:780;line-height:1.04;letter-spacing:-.03em}
+.lesson-cover h1 .t2{color:var(--accent);font-weight:600}
+.lesson-cover .lmeta{margin:0;color:var(--muted);font-size:.88rem}
+.mini{flex:0 1 250px;min-width:0;border:1px solid var(--line-2);border-radius:4px;padding:12px 14px;background:var(--bg)}
+.mini-h{font-family:var(--f-num);font-size:.68rem;text-transform:uppercase;letter-spacing:.1em;color:var(--muted);padding-bottom:6px;margin-bottom:4px;border-bottom:1px dashed var(--line-2)}
+.mini-r{display:flex;justify-content:space-between;gap:10px;font-size:.85rem;padding:4px 0}
+.mini-r span{min-width:0;color:var(--muted)}
+.mini-r b{font-family:var(--f-num);font-weight:500;white-space:nowrap}
+.mini-r.hi b{color:var(--accent)}
+.mini-r.hi span{color:var(--fg)}
+.lesson-body{padding:34px 44px 40px}
+.lesson-body > article{max-width:70ch}
+.lesson-body > article > .tldr:first-child,.lesson-body > article > div:first-child{margin-top:0}
+.lesson-side{min-width:0;display:flex;flex-direction:column;gap:28px}
+.side-toc > div{display:flex;flex-direction:column}
+.side-toc button{display:block;width:100%;text-align:left;font:inherit;font-size:.9rem;line-height:1.4;padding:6px 0 6px 12px;border:0;border-left:2px solid var(--line);background:none;color:var(--muted);cursor:pointer}
+.side-toc button:hover{color:var(--accent);border-left-color:var(--accent)}
+@media (min-width:1001px){
+  .lesson-side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 88px);max-height:calc(100vh - 110px);overflow:auto}
+  .lesson-body .toc{display:none}
+}
+@media (max-width:640px){
+  .lesson-cover{padding:24px 20px}
+  .lesson-body{padding:24px 20px 30px}
+  .main{padding-top:24px}
+}
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <div class="head-in">
+    <a class="brand" href="#"><span class="brand-mark" aria-hidden="true">C&amp;B</span>C&amp;B Cơ Bản</a>
+    <button class="btn menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="topnav">Menu</button>
+    <nav class="topnav" id="topnav" aria-label="Điều hướng chính">
+      <a href="#" data-link="home">Bài học</a>
+      <a href="#tai-lieu" data-link="tai-lieu">Bài tập Excel</a>
+      <a href="#gross-net" data-link="gross-net">Tính Gross – Net</a>
+      <a href="#tu-dien" data-link="tu-dien">Từ điển</a>
+      <a href="#van-ban" data-link="van-ban">Văn bản luật</a>
+    </nav>
+    <label class="hsearch">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <span class="sr">Tìm bài học</span>
+      <input id="hq" type="search" placeholder="Tìm bài: compa, thai sản, quyết toán…" autocomplete="off">
+    </label>
+  </div>
+</header>
+
+  <main class="main">
+
+<!-- ============ TRANG CHỦ ============ -->
+<section class="page wide" data-page="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Compensation &amp; Benefits · Việt Nam · cập nhật 27/11/2026</div>
+      <h1>Học C&amp;B từ con số đầu tiên trên <em>phiếu lương</em></h1>
+      <p class="lead">35 bài trong 7 phần, từ hợp đồng, bảo hiểm, thuế đến thang lương và KPI. Mỗi quy định ghi rõ căn cứ, kèm 7 bộ đề Excel có lời giải.</p>
+      <div class="hero-acts"><a class="btn primary" href="#b1-1">Bắt đầu từ bài 1.1</a><a class="btn" href="#gross-net">Tính thử Gross – Net</a></div>
+    </div>
+    <figure class="specimen" id="heroSlip" aria-label="Phiếu lương mẫu"></figure>
+  </div>
+
+  <div class="facts" aria-label="Số liệu cần nhớ">
+    <div class="fact"><div class="k">Lương tối thiểu vùng I</div><div class="v">5.310.000</div><div class="s">NĐ 293/2025 · từ 01/01/2026</div></div>
+    <div class="fact"><div class="k">Trần lương đóng BHXH</div><div class="v">50.600.000</div><div class="s">20 × lương cơ sở 2,53 tr</div></div>
+    <div class="fact"><div class="k">Giảm trừ bản thân</div><div class="v">15.500.000</div><div class="s">NQ 110/2025 · mỗi tháng</div></div>
+    <div class="fact"><div class="k">Người lao động đóng</div><div class="v">10,5%</div><div class="s">BHXH 8 · BHYT 1,5 · BHTN 1</div></div>
+  </div>
+
+  <div class="home-grid">
+    <div>
+      <div class="sec-h"><h2>Chương trình học</h2><span class="eyebrow">7 phần · 35 bài · 7 bài kiểm tra</span></div>
+      <div class="chips" id="chips" role="group" aria-label="Lọc theo phần"></div>
+      <div id="cardsGrid" aria-live="polite"></div>
+    </div>
+    <aside class="home-side">
+      <div class="sbox"><h2>Lộ trình 7 phần</h2><div id="homeParts"></div></div>
+      <div class="cta">
+        <b>7 bộ đề Excel có lời giải</b>
+        <p>Mỗi bộ 100 điểm, có sheet Kết quả với công thức đầy đủ để đối chiếu.</p>
+        <ul class="cta-list"><li>Chấm công</li><li>Bảng lương</li><li>Thuế TNCN</li><li>Bảo hiểm</li><li>Trợ cấp</li><li>Thang lương</li><li>KPI</li></ul>
+        <a class="btn" href="#tai-lieu">Xem bộ đề</a>
+      </div>
+      <div class="note warn"><b>Sắp thay đổi.</b> Từ 01/01/2027 lương tối thiểu vùng I lên 5,7 triệu. Từ 01/03/2027 có thêm 2 ngày nghỉ hưởng nguyên lương. <a href="#van-ban">Xem chi tiết</a></div>
+      <div class="sbox"><h2>Công cụ</h2>
+        <div class="side-list">
+          <a href="#gross-net"><span>Tính lương Gross – Net</span></a>
+          <a href="#tu-dien"><span>Từ điển thuật ngữ Anh – Việt</span></a>
+          <a href="#van-ban"><span>Văn bản luật đang áp dụng</span></a>
+        </div>
+      </div>
+    </aside>
+  </div>
+  <p class="foot">Số liệu cập nhật đến 27/11/2026. Cần đối chiếu văn bản gốc trước khi áp dụng.</p>
+</section>
+
+<!-- ============ BÀI HỌC (nạp từ lessons/) ============ -->
+<section class="page wide" data-page="lesson" hidden>
+  <div id="lessonBox"></div>
+</section>
+
+<!-- ============ TÀI LIỆU EXCEL ============ -->
+<section class="page" data-page="tai-lieu" hidden>
+  <div class="eyebrow">Tài liệu</div>
+  <h1>Bài tập Excel</h1>
+  <p class="lead">Mỗi file là một bộ đề 100 điểm gồm 2 sheet: <b>Đề bài</b> để làm và <b>Kết quả</b> có công thức đầy đủ để đối chiếu.</p>
+  <div class="note info">Mỗi bài trong đề có: bối cảnh nghiệp vụ, yêu cầu đánh số kèm gợi ý hàm Excel, bảng tra cứu (số liệu luật có ghi căn cứ), phần làm bài với ô vàng cần điền và ô Kiểm tra trả về "Khớp" khi làm đúng. Dòng xanh lá đầu mỗi bảng là ví dụ làm sẵn.</div>
+  <div id="fileList"></div>
+</section>
+
+<!-- ============ GROSS–NET ============ -->
+<section class="page" data-page="gross-net" hidden>
+  <div class="eyebrow">Công cụ</div>
+  <h1>Tính lương Gross – Net</h1>
+  <p class="lead">Nhập lương Gross, công cụ tính bảo hiểm, thuế TNCN, lương thực nhận và tổng chi phí doanh nghiệp.</p>
+  <div class="calc">
+    <form class="form" id="calcForm" novalidate>
+      <div class="field">
+        <label for="gross">Lương Gross mỗi tháng (đồng)</label>
+        <input type="text" id="gross" inputmode="numeric" autocomplete="off" value="30.000.000">
+      </div>
+      <div class="field">
+        <span class="check"><input type="checkbox" id="customIns"><label for="customIns">Lương đóng bảo hiểm khác lương Gross</label></span>
+        <input type="text" id="insured" inputmode="numeric" autocomplete="off" value="20.000.000" hidden>
+        <small id="insHint" hidden>Ví dụ: chỉ đóng bảo hiểm trên lương cơ bản và phụ cấp cố định.</small>
+      </div>
+      <div class="field">
+        <label id="regionLbl">Vùng</label>
+        <div class="seg" id="region" role="group" aria-labelledby="regionLbl">
+          <button type="button" data-v="0" aria-pressed="true">Vùng I</button>
+          <button type="button" data-v="1" aria-pressed="false">Vùng II</button>
+          <button type="button" data-v="2" aria-pressed="false">Vùng III</button>
+          <button type="button" data-v="3" aria-pressed="false">Vùng IV</button>
+        </div>
+      </div>
+      <div class="field">
+        <label for="npt">Số người phụ thuộc</label>
+        <select id="npt"><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select>
+      </div>
+      <div class="field">
+        <label for="period">Kỳ lương</label>
+        <select id="period">
+          <option value="2026h1">Tháng 01 – 06/2026</option>
+          <option value="2026h2" selected>Tháng 07 – 12/2026</option>
+          <option value="2027">Từ tháng 01/2027</option>
+        </select>
+        <small id="periodHint"></small>
+      </div>
+    </form>
+    <div class="slip" id="slip" aria-live="polite"></div>
+  </div>
+  <div class="note info">Công cụ giả định toàn bộ lương Gross chịu thuế (không có phụ cấp miễn thuế) và người lao động là cá nhân cư trú, có hợp đồng từ 3 tháng trở lên.</div>
+</section>
+
+<!-- ============ TỪ ĐIỂN ============ -->
+<section class="page" data-page="tu-dien" hidden>
+  <div class="eyebrow">Công cụ</div>
+  <h1>Từ điển thuật ngữ</h1>
+  <p class="lead">Thuật ngữ C&amp;B hay gặp trong công ty Việt Nam và FDI.</p>
+  <div class="search field">
+    <label for="glq">Tìm thuật ngữ</label>
+    <input type="text" id="glq" placeholder="Ví dụ: compa, giảm trừ, payslip" autocomplete="off">
+  </div>
+  <div class="gl" id="glList"></div>
+</section>
+
+<!-- ============ VĂN BẢN ============ -->
+<section class="page" data-page="van-ban" hidden>
+  <div class="eyebrow">Tài liệu</div>
+  <h1>Văn bản pháp luật</h1>
+  <div class="meta"><span>Cập nhật: 27/11/2026</span></div>
+  <h2>Đang áp dụng</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Lĩnh vực</th><th>Văn bản</th><th>Hiệu lực</th><th>Điểm chính</th></tr>
+    <tr><td>Lao động</td><td>Bộ luật Lao động 2019 (hợp nhất 18/VBHN-VPQH), NĐ 145/2020/NĐ-CP</td><td><span class="pill now">Đang áp dụng</span></td><td>HĐLĐ, tiền lương, làm thêm giờ, nghỉ phép, trợ cấp thôi việc</td></tr>
+    <tr><td>Lương tối thiểu</td><td>NĐ 293/2025/NĐ-CP</td><td>01/01/2026</td><td>Vùng I–IV: 5,31 / 4,73 / 4,14 / 3,70 triệu</td></tr>
+    <tr><td>Lương cơ sở</td><td>NĐ 161/2026/NĐ-CP</td><td>01/07/2026</td><td>2,53 triệu, dùng tính trần đóng BHXH, BHYT</td></tr>
+    <tr><td>BHXH</td><td>Luật BHXH 41/2024/QH15, NĐ 158/2025</td><td>01/07/2025</td><td>Người lao động 8%, doanh nghiệp 17,5%</td></tr>
+    <tr><td>BHYT</td><td>Luật BHYT sửa đổi 51/2024/QH15</td><td>01/07/2025</td><td>Người lao động 1,5%, doanh nghiệp 3%</td></tr>
+    <tr><td>BHTN</td><td>Luật Việc làm 74/2025/QH15, NĐ 374/2025</td><td>01/01/2026</td><td>Mỗi bên 1%, trần 20 lần lương tối thiểu vùng</td></tr>
+    <tr><td>Thuế TNCN</td><td>Luật Thuế TNCN 109/2025/QH15, NQ 110/2025/UBTVQH15</td><td>Kỳ tính thuế 2026</td><td>Biểu 5 bậc; giảm trừ 15,5 triệu và 6,2 triệu/người phụ thuộc</td></tr>
+    <tr><td>An toàn lao động</td><td>Luật An toàn, vệ sinh lao động 2015</td><td><span class="pill now">Đang áp dụng</span></td><td>Tai nạn lao động, khám sức khỏe, bồi dưỡng hiện vật</td></tr>
+    <tr><td>Công đoàn</td><td>Luật Công đoàn 50/2024/QH15, NĐ 105/2026</td><td>01/07/2025</td><td>Doanh nghiệp đóng 2% quỹ lương đóng BHXH</td></tr>
+  </table></div>
+  <h2>Sắp có hiệu lực</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Văn bản</th><th>Hiệu lực</th><th>Thay đổi</th></tr>
+    <tr><td>NĐ 399/2026/NĐ-CP</td><td><span class="pill soon">01/01/2027</span></td><td>Lương tối thiểu vùng I–IV: 5,70 / 5,08 / 4,45 / 4,04 triệu. Trợ cấp thất nghiệp tối đa 28,5 triệu</td></tr>
+    <tr><td>Luật sửa đổi BLLĐ và một số luật</td><td><span class="pill soon">01/03/2027</span></td><td>Thêm ngày nghỉ hưởng nguyên lương 27/7 và 24/11; cho thuê lại lao động chuyển sang ký quỹ kèm thông báo</td></tr>
+    <tr><td>Luật sửa đổi Luật BHXH</td><td><span class="pill soon">01/03/2027</span></td><td>Không đổi tỷ lệ đóng; bổ sung nguyên tắc đầu tư Quỹ BHXH</td></tr>
+  </table></div>
+  <div class="note warn"><b>Cần đối chiếu:</b> mức vùng IV năm 2027 (4,04 triệu) và thời điểm áp dụng ngày nghỉ 24/11 chưa được xác minh từ văn bản gốc.</div>
+</section>
+
+  </main>
+
+<script>
+/* ================= Cấu trúc khóa học ================= */
+const COURSE = [
+  { n: 1, title: "Nền tảng", desc: "C&B là gì, cách tra luật và giải tình huống", lessons: [
+    ["b1-1", "C&B là gì và lộ trình nghề"], ["b1-2", "Cách tra cứu văn bản pháp luật"], ["b1-3", "Giải một tình huống luật trong 4 bước"], ["b1-kt", "Kiểm tra Phần 1"]]},
+  { n: 2, title: "Hợp đồng và thời giờ làm việc", desc: "Hợp đồng, thử việc, lương theo luật, giờ làm, phép, nghỉ việc", lessons: [
+    ["b2-1", "Hợp đồng lao động và cách ghi"], ["b2-2", "Thử việc"], ["b2-3", "Tiền lương theo Bộ luật Lao động"], ["b2-4", "Thời giờ làm việc và làm thêm giờ"],
+    ["b2-5", "Phép năm, nghỉ lễ, nghỉ việc riêng"], ["b2-6", "Chấm dứt hợp đồng và trợ cấp"], ["b2-7", "Nội quy lao động và thỏa ước tập thể"], ["b2-kt", "Kiểm tra Phần 2"]]},
+  { n: 3, title: "Bảo hiểm xã hội", desc: "Ai đóng, đóng bao nhiêu, thủ tục và các chế độ", lessons: [
+    ["b3-1", "Đối tượng tham gia"], ["b3-2", "Mức đóng, sàn và trần"], ["b3-3", "Mức tham chiếu và lương cơ sở"], ["b3-4", "Báo tăng, báo giảm, điều chỉnh"],
+    ["b3-5", "Chế độ ốm đau"], ["b3-6", "Chế độ thai sản"], ["b3-7", "Tai nạn lao động và an toàn lao động"], ["b3-8", "Hưu trí và tử tuất"],
+    ["b3-9", "BHYT và bảo hiểm thất nghiệp"], ["b3-kt", "Kiểm tra Phần 3"]]},
+  { n: 4, title: "Thuế thu nhập cá nhân", desc: "Từ tổng thu nhập đến số thuế và quyết toán năm", lessons: [
+    ["b4-1", "Thu nhập chịu thuế và các khoản miễn"], ["b4-2", "Giảm trừ và kê khai người phụ thuộc"], ["b4-3", "Không cư trú và lao động thời vụ"],
+    ["b4-4", "Thực hành tính thuế"], ["b4-5", "Quyết toán thuế năm"], ["b4-kt", "Kiểm tra Phần 4"]]},
+  { n: 5, title: "Chấm công và Payroll", desc: "Bảng chấm công, bảng lương A–Z, quy trình kỳ lương", lessons: [
+    ["b5-1", "Bảng chấm công"], ["b5-2", "Bảng lương từ A đến Z"], ["b5-3", "Quy trình payroll và checklist"], ["b5-kt", "Kiểm tra Phần 5"]]},
+  { n: 6, title: "Hệ thống lương", desc: "Thang bảng lương, 3P, giá trị công việc, năng lực, KPI", lessons: [
+    ["b6-1", "Thang bảng lương"], ["b6-2", "Lương 3P"], ["b6-3", "Đánh giá giá trị công việc"], ["b6-4", "Khung năng lực"],
+    ["b6-5", "KPI và thưởng"], ["b6-6", "Quy chế lương và tăng lương"], ["b6-kt", "Kiểm tra Phần 6"]]},
+  { n: 7, title: "Phúc lợi", desc: "Phúc lợi bắt buộc, tự nguyện và Total Rewards", lessons: [
+    ["b7-1", "Phúc lợi bắt buộc và tự nguyện"], ["b7-2", "Total Rewards và thiết kế phúc lợi"], ["b7-kt", "Kiểm tra Phần 7"]]}
+];
+const FILES = {
+  "01-bang-cham-cong.xlsx": ["Chấm công", "2 bài: tổng hợp bảng chấm công dạng lưới bằng COUNTIF, xét chuyên cần; tổng hợp sổ làm thêm giờ bằng WEEKDAY, SUMIFS và cảnh báo vượt giới hạn.", "b5-1"],
+  "02-bang-luong.xlsx": ["Bảng lương", "3 bài: thu nhập và làm thêm; bảo hiểm có sàn, trần, thuế TNCN bằng VLOOKUP số trừ nhanh, người thử việc; chi phí doanh nghiệp và tổng hợp theo bộ phận.", "b5-2"],
+  "03-thue-tncn.xlsx": ["Thuế TNCN", "4 bài: thuế tháng 8 tình huống, cá nhân không cư trú, khấu trừ 10% lao động thời vụ, quyết toán năm.", "b4-4"],
+  "04-bao-hiem.xlsx": ["Bảo hiểm bắt buộc", "4 bài: mức đóng ở 4 vùng có sàn và trần, ốm đau theo số ngày tối đa, thai sản và dưỡng sức, trợ cấp thất nghiệp.", "b3-2"],
+  "05-lam-them-phep-tro-cap.xlsx": ["Làm thêm, phép năm, trợ cấp", "3 bài: làm thêm và làm đêm; phép chưa nghỉ tính từ ngày vào làm bằng DATEDIF; trợ cấp thôi việc và mất việc.", "b2-4"],
+  "06-thang-luong-tang-luong.xlsx": ["Thang lương và tăng lương", "3 bài: compa-ratio, range penetration bằng VLOOKUP; lương mới theo ma trận bằng INDEX/MATCH; tổng hợp bộ phận và kiểm tra ngân sách.", "b6-1"],
+  "07-kpi-thuong.xlsx": ["KPI và thưởng", "2 bài: phiếu KPI có trọng số và chiều đo; thưởng cả nhóm, phân bố xếp loại bằng COUNTIF, SUMIFS.", "b6-5"]
+};
+const LESSONS = []; COURSE.forEach(p => p.lessons.forEach(([id, t], i) => LESSONS.push({ id, title: t, part: p.n, idx: i })));
+const byId = Object.fromEntries(LESSONS.map(l => [l.id, l]));
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const lessonNo = l => l.id.endsWith("kt") ? "KT" : `${l.part}.${l.idx + 1}`;
+
+/* ================= Ảnh bìa từng bài ================= */
+// id: [dòng 1, dòng 2 (màu nhấn), mô tả ngắn, tiêu đề bảng nhỏ, [[nhãn, giá trị]...], dòng nổi bật, tóm tắt, số phút]
+const COVERS = {
+  "b1-1": ["C&B là gì", "Lộ trình nghề", "Vai trò, việc theo tháng và năm", "Lộ trình", [["Executive", "0–2 năm"], ["Specialist", "2–5 năm"], ["Manager", "5+ năm"]], 1, "C&B lo lương, thưởng, bảo hiểm, thuế; làm gì mỗi tháng, mỗi năm và cần kỹ năng nào.", 10],
+  "b1-2": ["Tra cứu luật", "Đúng văn bản, đúng ngày", "Thứ bậc văn bản, kiểm tra hiệu lực", "Thứ bậc", [["Luật", "Quốc hội"], ["Nghị định", "Chính phủ"], ["Thông tư", "Bộ"]], 1, "Văn bản nào đứng trên văn bản nào, tra ở đâu và 5 bước kiểm tra hiệu lực.", 8],
+  "b1-3": ["Tình huống luật", "Giải trong 4 bước", "Câu hỏi → quy định → áp dụng → kết luận", "Ví dụ", [["Thử việc HĐ riêng", "Không đóng BH"], ["Phép chưa nghỉ", "2,5 tr"], ["Hỗ trợ cố định", "Phải đóng BH"]], 1, "Cách trả lời câu hỏi của nhân viên có căn cứ, kèm 3 tình huống mẫu.", 10],
+  "b2-1": ["Hợp đồng lao động", "Cách ghi phần lương", "Loại hợp đồng, nội dung bắt buộc", "Loại hợp đồng", [["Xác định thời hạn", "≤ 36 tháng"], ["Ký tiếp", "1 lần"], ["Không thời hạn", "Bắt buộc"]], 0, "Hai loại hợp đồng, 10 nội dung bắt buộc và cách ghi tiền lương để khớp BHXH.", 10],
+  "b2-2": ["Thử việc", "Tối đa 180 ngày", "Thời gian, lương thử việc, BHXH", "Thời gian tối đa", [["Quản lý", "180 ngày"], ["Cao đẳng trở lên", "60 ngày"], ["Lương thử việc", "≥ 85%"]], 2, "Thời gian thử việc theo vị trí, lương tối thiểu 85% và khi nào phải đóng BHXH.", 6],
+  "b2-3": ["Tiền lương", "Theo Bộ luật Lao động", "Lương tối thiểu, kỳ trả, khấu trừ", "Ghi nhớ", [["Tối thiểu vùng I", "5,31 tr"], ["Trả chậm", "≥ 15 ngày"], ["Khấu trừ tối đa", "30%"]], 0, "Tiền lương gồm gì, lương tối thiểu vùng, kỳ trả lương và giới hạn khấu trừ.", 10],
+  "b2-4": ["Làm thêm giờ", "150 · 200 · 300%", "Đơn giá giờ, giới hạn 40 giờ/tháng", "Tỷ lệ trả", [["Ngày thường", "150%"], ["Nghỉ tuần", "200%"], ["Ngày lễ", "300%"]], 1, "Cách tính tiền làm thêm, làm đêm và phần được miễn thuế, kèm bài tập Excel.", 10],
+  "b2-5": ["Phép năm", "Nghỉ lễ, việc riêng", "12 ngày phép, 11 ngày lễ", "Ngày nghỉ", [["Phép năm", "12 ngày"], ["Nghỉ lễ", "11 ngày"], ["Cứ 5 năm", "+1 ngày"]], 0, "Số ngày phép, ngày lễ, nghỉ việc riêng và cách trả tiền phép chưa nghỉ.", 8],
+  "b2-6": ["Chấm dứt hợp đồng", "Trợ cấp thôi việc", "Báo trước, thanh toán, trợ cấp", "Trợ cấp mỗi năm", [["Thôi việc", "½ tháng"], ["Mất việc", "1 tháng"], ["Thanh toán", "14 ngày"]], 0, "Thời hạn báo trước, thanh toán khi nghỉ và cách tính trợ cấp trừ phần đã đóng BHTN.", 10],
+  "b2-7": ["Nội quy", "Thỏa ước tập thể", "Kỷ luật, quyền lợi cao hơn luật", "Ghi nhớ", [["Phải có nội quy", "≥ 10 người"], ["Phạt tiền", "Cấm"], ["Thỏa ước", "1–3 năm"]], 1, "Nội quy và thỏa ước ảnh hưởng thế nào tới lương, thưởng và kỷ luật.", 8],
+  "b3-1": ["Ai phải đóng", "BHXH bắt buộc", "Hợp đồng từ đủ 1 tháng", "Đối tượng", [["HĐ từ 1 tháng", "Đóng"], ["Thử việc HĐ riêng", "Không"], ["Người nước ngoài", "Không BHTN"]], 0, "Ai thuộc diện BHXH, BHYT, BHTN bắt buộc và thời hạn đăng ký 30 ngày.", 7],
+  "b3-2": ["Mức đóng BHXH", "Sàn và trần", "Tỷ lệ hai bên, áp trần người lương cao", "Tỷ lệ đóng", [["Người LĐ", "10,5%"], ["Doanh nghiệp", "21,5%"], ["Trần", "50,6 tr"]], 1, "Ai đóng bao nhiêu, lương đóng gồm khoản nào và vì sao trần đổi từ 01/07/2026.", 10],
+  "b3-3": ["Mức tham chiếu", "Và lương cơ sở", "Ba con số dễ nhầm", "Mức 2026", [["Lương cơ sở", "2,53 tr"], ["Mức tham chiếu", "2,53 tr"], ["Mai táng", "10 lần"]], 1, "Phân biệt lương tối thiểu vùng, lương cơ sở, mức tham chiếu và chỗ dùng từng mức.", 5],
+  "b3-4": ["Báo tăng, báo giảm", "Thủ tục hằng tháng", "Phần mềm I-VAN, quy tắc 14 ngày", "Biến động", [["Người mới", "Báo tăng"], ["Nghỉ việc", "Báo giảm"], ["Tăng lương", "Điều chỉnh"]], 0, "Ba loại biến động, quy tắc 14 ngày và các bước báo tăng một nhân viên mới.", 10],
+  "b3-5": ["Chế độ ốm đau", "75% lương đóng", "Số ngày tối đa theo năm đóng", "Ngày tối đa/năm", [["Dưới 15 năm", "30 ngày"], ["15–30 năm", "40 ngày"], ["Từ 30 năm", "60 ngày"]], 0, "Điều kiện, số ngày, cách tính tiền ốm đau và thủ tục hưởng.", 8],
+  "b3-6": ["Chế độ thai sản", "6 tháng · 100%", "Nữ sinh con, nam khi vợ sinh", "Được hưởng", [["Nữ sinh 1 con", "6 tháng"], ["Trợ cấp 1 lần", "5,06 tr"], ["Nam, vợ sinh mổ", "7 ngày"]], 1, "Điều kiện, số ngày nghỉ, tiền nghỉ sinh, trợ cấp một lần và dưỡng sức.", 10],
+  "b3-7": ["Tai nạn lao động", "An toàn lao động", "Doanh nghiệp và quỹ BHXH cùng trả", "Mức suy giảm", [["5–30%", "Một lần"], ["Từ 31%", "Hằng tháng"], ["Bồi thường", "≥ 1,5 tháng"]], 2, "Ai trả gì khi có tai nạn lao động và các nghĩa vụ an toàn có chi phí.", 12],
+  "b3-8": ["Hưu trí", "Và tử tuất", "Điều kiện 15 năm, tỷ lệ hưởng", "Lương hưu", [["Năm đóng tối thiểu", "15 năm"], ["Tỷ lệ tối đa", "75%"], ["Mai táng", "25,3 tr"]], 0, "Điều kiện và cách tính lương hưu, trợ cấp mai táng, tuất hằng tháng và một lần.", 10],
+  "b3-9": ["BHYT", "Và thất nghiệp", "60% bình quân, tối đa 12 tháng", "Thất nghiệp", [["Mức hưởng", "60%"], ["Đóng 12–36 tháng", "3 tháng"], ["Tối đa", "12 tháng"]], 0, "Quyền lợi BHYT và cách tính trợ cấp thất nghiệp.", 8],
+  "b4-1": ["Thu nhập chịu thuế", "Khoản nào được miễn", "3 bước tính thuế", "Lương 30 tr", [["Bảo hiểm", "−3,15 tr"], ["Giảm trừ", "−15,5 tr"], ["Tính thuế", "11,35 tr"]], 2, "Khoản nào tính thuế, khoản nào được miễn và 3 bước từ thu nhập tới thuế.", 10],
+  "b4-2": ["Giảm trừ", "Người phụ thuộc", "15,5 tr bản thân, 6,2 tr mỗi người", "Giảm trừ/tháng", [["Bản thân", "15,5 tr"], ["Mỗi NPT", "6,2 tr"], ["Cả năm", "186 tr"]], 0, "Mức giảm trừ mới, ai là người phụ thuộc và cách kê khai.", 8],
+  "b4-3": ["Không cư trú", "Lao động thời vụ", "20% cố định, khấu trừ 10%", "Thuế suất", [["Không cư trú", "20%"], ["HĐ dưới 3 tháng", "10%"], ["Ngưỡng", "2 tr/lần"]], 0, "Xác định cư trú, thuế người nước ngoài và khấu trừ với lao động thời vụ.", 7],
+  "b4-4": ["Thuế TNCN", "Biểu 5 bậc", "Giảm trừ 15,5 tr, người phụ thuộc 6,2 tr", "Thuế suất", [["≤ 10 tr", "5%"], ["10–30 tr", "10%"], ["30–60 tr", "20%"]], 1, "Tính thuế lũy tiến từng phần và cách số trừ nhanh bằng VLOOKUP, có 3 ví dụ đầy đủ.", 12],
+  "b4-5": ["Quyết toán thuế", "Vì sao được hoàn", "Tháng thưởng lớn bị khấu trừ cao", "Chị Mai, 2026", [["Đã khấu trừ", "11,1 tr"], ["Thuế cả năm", "4,66 tr"], ["Được hoàn", "6,45 tr"]], 2, "Ai quyết toán, hạn nộp và cách tính lại thuế cả năm với ngưỡng nhân 12.", 8],
+  "b5-1": ["Bảng chấm công", "COUNTIF từng ký hiệu", "Thương mại, dịch vụ và sản xuất", "Tháng 9/2026", [["Công chuẩn", "26"], ["Nghỉ lễ", "2 ngày"], ["Chuyên cần", "≤ 2 ngày nghỉ"]], 0, "Hệ ký hiệu, cách chấm theo ngày, ca, giờ và công thức tổng hợp công.", 10],
+  "b5-2": ["Bảng lương", "Từ A đến Z", "Thu nhập, bảo hiểm, thuế, thực lĩnh", "Anh An, T9", [["Gross", "17,69 tr"], ["Bảo hiểm", "−1,68 tr"], ["Net", "16 tr"]], 2, "Đi qua từng nhóm cột theo đúng thứ tự tính, mỗi bước có công thức Excel.", 14],
+  "b5-3": ["Quy trình payroll", "6 bước mỗi tháng", "Lịch làm việc và checklist", "Lịch tháng", [["Khóa công", "Cuối tháng"], ["Trình duyệt", "Ngày 3–4"], ["Trả lương", "Ngày 5"]], 2, "6 bước một kỳ lương, các trường hợp đặc biệt và checklist trước khi trình duyệt.", 10],
+  "b6-1": ["Compa-ratio", "Thang bảng lương", "Min, midpoint, max và vị trí mỗi người", "Grade G3", [["Min", "14 tr"], ["Midpoint", "17,5 tr"], ["Max", "21 tr"]], 1, "Các bước xây thang lương, độ rộng khoảng, compa-ratio và xử lý người ngoài khoảng.", 12],
+  "b6-2": ["Lương 3P", "Vị trí · Năng lực · Kết quả", "Ba phần của một mức lương", "3P", [["P1", "Grade"], ["P2", "Bậc trong grade"], ["P3", "Thưởng KPI"]], 1, "Lương 3P là gì, ví dụ cấu trúc và các bước triển khai.", 8],
+  "b6-3": ["Giá trị công việc", "Chấm điểm yếu tố", "Từ điểm ra grade", "Điểm", [["Lễ tân", "100 · G1"], ["Kế toán", "215 · G3"], ["Trưởng phòng", "355 · G6"]], 1, "Bốn phương pháp đánh giá công việc và ví dụ chấm điểm theo yếu tố.", 10],
+  "b6-4": ["Khung năng lực", "5 cấp độ hành vi", "Năng lực quyết định bậc lương", "Mức đáp ứng", [["Dưới 70%", "Bậc 1"], ["85–100%", "Bậc 3"], ["Trên 115%", "Bậc 5"]], 1, "Ba nhóm năng lực, mô tả theo cấp độ và cách gắn với bậc lương.", 9],
+  "b6-5": ["KPI", "Từ điểm ra thưởng", "Trọng số, chiều đo, trần 120%", "Phiếu KPI", [["Tổng điểm", "99,3%"], ["Xếp loại", "Tốt"], ["Thưởng", "30 tr"]], 1, "Chấm KPI có trọng số, xếp loại và tính thưởng hiệu suất cho cả nhóm.", 10],
+  "b6-6": ["Quy chế lương", "Xét tăng lương", "Ma trận tăng lương, ngân sách", "Năm 2027", [["Ngân sách", "7%"], ["Tăng thực tế", "5,1%"], ["Kết luận", "Trong ngân sách"]], 1, "Cấu trúc quy chế lương và quy trình xét tăng lương theo ma trận.", 11],
+  "b7-1": ["Phúc lợi", "Bắt buộc và tự nguyện", "Chi phí, BHXH và thuế từng khoản", "50 nhân viên", [["BH sức khỏe", "380 tr/năm"], ["Đóng BHXH", "Không"], ["Tính thuế", "Thường không"]], 0, "Phúc lợi luật bắt buộc, phúc lợi tự chọn phổ biến và tác động thuế.", 9],
+  "b7-2": ["Total Rewards", "Tổng đãi ngộ", "5 thành phần, phúc lợi linh hoạt", "Anh An, 1 năm", [["Lương", "192 tr"], ["DN đóng BH", "45 tr"], ["Tổng", "285,6 tr"]], 2, "Mô hình tổng đãi ngộ, bảng tổng đãi ngộ cá nhân và cách thiết kế phúc lợi.", 8]
+};
+function coverOf(l) {
+  const c = COVERS[l.id];
+  if (c) return { t1: c[0], t2: c[1], sub: c[2], mh: c[3], rows: c[4], hi: c[5], ex: c[6], min: c[7] };
+  const p = COURSE[l.part - 1], nq = { 1: 5, 2: 6, 3: 8, 4: 6, 5: 5, 6: 6, 7: 4 }[l.part];
+  return { t1: "Kiểm tra", t2: "Phần " + l.part, sub: p.title, mh: "Bài kiểm tra", rows: [["Số câu", nq + " câu"], ["Xem giải thích", "Ngay"], ["Lưu điểm cao nhất", "Có"]], hi: 0, ex: "", min: nq };
+}
+function coverHTML(l, big) {
+  const c = coverOf(l), p = COURSE[l.part - 1];
+  const chip = `Phần ${l.part} · ${p.title}${big && !l.id.endsWith("kt") ? " · Bài " + lessonNo(l) : ""}`;
+  const mini = `<div class="mini" aria-hidden="${big ? "false" : "true"}"><div class="mini-h">${esc(c.mh)}</div>${c.rows.map((r, i) => `<div class="mini-r${i === c.hi ? " hi" : ""}"><span>${esc(r[0])}</span><b>${esc(r[1])}</b></div>`).join("")}</div>`;
+  if (big) return `<div class="lesson-cover"><div class="cover-txt"><span class="cover-chip">${esc(chip)}</span>
+      <h1><span class="t1">${esc(c.t1)}</span><span class="t2">${esc(c.t2)}</span></h1>
+      <p class="lmeta">${esc(l.title)} · Cập nhật 27/11/2026 · Đọc khoảng ${c.min} phút</p></div>${mini}</div>`;
+  return `<div class="cover"><div class="cover-txt"><span class="cover-chip">${esc(chip)}</span><span class="cover-t1">${esc(c.t1)}</span>
+      <span class="cover-t2">${esc(c.t2)}</span><span class="cover-sub">${esc(c.sub)}</span><span class="cover-brand">C&amp;B Cơ Bản</span></div>${mini}</div>`;
+}
+
+/* ================= Trang chủ ================= */
+const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+let partFilter = 0, query = "";
+const openParts = new Set((() => { try { const v = JSON.parse(localStorage.getItem("cb_open") || "null"); if (Array.isArray(v)) return v; } catch (e) {} return [1]; })());
+function saveOpen() { try { localStorage.setItem("cb_open", JSON.stringify([...openParts])); } catch (e) {} }
+function syncParts() { const hp = $("homeParts"); if (hp) hp.querySelectorAll(".prow").forEach(b => b.classList.toggle("on", openParts.has(+b.dataset.p))); }
+function renderCards() {
+  const q = nrm(query.trim());
+  const match = l => !q || nrm([l.title, ...Object.values(coverOf(l)).flat(2)].join(" ") + " " + COURSE[l.part - 1].title).includes(q);
+  const html = COURSE.filter(p => !partFilter || p.n === partFilter).map(p => {
+    const ls = LESSONS.filter(l => l.part === p.n && (q ? !l.id.endsWith("kt") && match(l) : true));
+    if (!ls.length) return "";
+    const n = p.lessons.length - 1;
+    const open = q || partFilter || openParts.has(p.n);
+    return `<details class="part-sec" id="phan-${p.n}" data-part="${p.n}"${open ? " open" : ""}><summary class="part-h"><span class="part-no">Phần ${p.n}</span><h3>${esc(p.title)}</h3><p>${esc(p.desc)} · ${n} bài</p></summary><ol class="lrows">` +
+      ls.map(l => { const c = coverOf(l), kt = l.id.endsWith("kt"), k = c.rows[c.hi];
+        return `<li><a class="lrow${kt ? " kt" : ""}" href="#${l.id}"><span class="ln">${kt ? "KT" : lessonNo(l)}</span><span class="lt"><b>${esc(l.title)}</b>${c.ex ? `<small>${esc(c.ex)}</small>` : ""}</span>` +
+          `<span class="lk">${kt ? `<small>Có giải thích</small><b>${esc(c.rows[0][1])}</b>` : `<small>${esc(k[0])}</small><b>${esc(k[1])}</b>`}</span><span class="lm">${c.min}′</span></a></li>`; }).join("") + `</ol></details>`;
+  }).join("");
+  syncParts();
+  $("cardsGrid").innerHTML = html || `<div class="empty-grid">Không tìm thấy bài nào khớp "${esc(query)}". Thử gõ không dấu hoặc từ khóa ngắn hơn.</div>`;
+}
+function buildHome() {
+  const labels = ["Tất cả", ...COURSE.map(p => p.title)];
+  $("chips").innerHTML = labels.map((t, i) => `<button type="button" class="chip" data-p="${i}" aria-pressed="${i === 0}">${esc(t)}</button>`).join("");
+  $("chips").onclick = e => { const b = e.target.closest(".chip"); if (!b) return; partFilter = +b.dataset.p;
+    $("chips").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x === b)); renderCards(); };
+  $("cardsGrid").addEventListener("toggle", e => { const d = e.target; if (!d.dataset || !d.dataset.part || query.trim() || partFilter) return;
+    d.open ? openParts.add(+d.dataset.part) : openParts.delete(+d.dataset.part); syncParts(); saveOpen(); }, true);
+  $("homeParts").innerHTML = COURSE.map(p => `<button type="button" class="prow" data-p="${p.n}"><span class="ptile">${p.n}</span>
+    <span class="pinfo"><b>${esc(p.title)}</b><span>${p.lessons.length - 1} bài · 1 bài kiểm tra</span></span></button>`).join("");
+  $("homeParts").onclick = e => { const b = e.target.closest(".prow"); if (!b) return; const n = +b.dataset.p;
+    openParts.add(n); saveOpen();
+    if (partFilter && partFilter !== n) { partFilter = 0; $("chips").querySelectorAll(".chip").forEach(x => x.setAttribute("aria-pressed", x.dataset.p === "0")); }
+    renderCards(); const el = $("phan-" + n); if (el) el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); };
+  renderCards();
+}
+buildHome();
+const menuBtn = $("menuBtn"), topnav = $("topnav");
+function setMenu(open) { topnav.classList.toggle("open", open); menuBtn.setAttribute("aria-expanded", open); }
+menuBtn.addEventListener("click", () => setMenu(!topnav.classList.contains("open")));
+$("hq").addEventListener("input", e => {
+  query = e.target.value;
+  if (location.hash && location.hash !== "#") { location.hash = ""; }
+  renderCards();
+});
+
+/* ================= Tải xuống file Excel ================= */
+let dlApi = null;
+(async () => { try { dlApi = window.claude?.use ? await window.claude.use("downloads") : null; } catch (e) { dlApi = null; } })();
+function xlsxCard(file, extra) {
+  const f = FILES[file]; if (!f) return "";
+  return `<div class="xlsx"><div class="xlsx-ico">XLSX</div><div><b>${esc(f[0])}${extra ? " · " + esc(extra) : ""}</b><p>${esc(f[1])} Có sheet Kết quả để đối chiếu.</p>
+    <div class="acts"><a class="btn primary" href="files/${file}" download data-xlsx="${file}">Tải ${file}</a><span class="msg"></span></div></div></div>`;
+}
+document.addEventListener("click", async e => {
+  const a = e.target.closest("a[data-xlsx]"); if (!a) return;
+  const msg = a.parentElement.querySelector(".msg");
+  // Trên Vercel/Netlify (không có window.claude), link tải file .xlsx hoạt động bình thường.
+  if (!window.claude) return;
+  e.preventDefault();
+  if (!dlApi) { if (msg) msg.textContent = "Không tải được ở chế độ xem này. Hãy mở trang trên trình duyệt máy tính."; return; }
+  try {
+    // Trong Claude, file Excel được lưu dạng base64 (.b64.txt) rồi giải mã lại khi tải.
+    const res = await fetch(a.getAttribute("href") + ".b64.txt");
+    if (!res.ok) throw new Error("fetch");
+    const bin = atob((await res.text()).replace(/\s+/g, ""));
+    const bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    await dlApi.save({ filename: a.dataset.xlsx, data: bytes });
+    if (msg) msg.textContent = "Đã lưu file.";
+  } catch (err) {
+    if (!msg) return;
+    if (err && err.code === "declined") msg.textContent = "Bạn đã hủy tải.";
+    else if (err && err.code === "rate_limited") msg.textContent = "Đang có một lượt tải khác, thử lại sau vài giây.";
+    else msg.textContent = "Không tải được ở đây. Hãy mở trang trên trình duyệt máy tính.";
+  }
+});
+$("fileList").innerHTML = Object.keys(FILES).map(k => xlsxCard(k) + `<p class="meta" style="margin:-.8rem 0 1rem 56px">Dùng cho bài <a href="#${FILES[k][2]}">${lessonNo(byId[FILES[k][2]])} ${esc(byId[FILES[k][2]].title)}</a></p>`).join("");
+
+/* ================= Quiz dùng chung ================= */
+function loadBest(key) { try { return +localStorage.getItem("cb_best_" + key) || 0; } catch (e) { return 0; } }
+function saveBest(key, n) { try { if (n > loadBest(key)) localStorage.setItem("cb_best_" + key, n); } catch (e) {} }
+function mountQuiz(box, qs, key) {
+  let answers = {};
+  function render() {
+    answers = {};
+    box.innerHTML = qs.map((x, i) => `<div class="q" data-q="${i}"><h3>Câu ${i + 1}. ${esc(x.q)}</h3>
+      <div class="opts">${x.o.map((o, j) => `<button type="button" class="opt" data-j="${j}">${esc(o)}</button>`).join("")}</div><div class="why" hidden></div></div>`).join("")
+      + `<div class="score"><span>Điểm: <b class="sc">0/${qs.length}</b> <span class="best meta" style="margin:0 0 0 8px"></span></span><button class="btn rs" type="button">Làm lại</button></div>`;
+    upd();
+  }
+  function upd() {
+    const n = Object.values(answers).filter(Boolean).length;
+    box.querySelector(".sc").textContent = `${n}/${qs.length}`;
+    if (Object.keys(answers).length === qs.length) saveBest(key, n);
+    const b = loadBest(key); box.querySelector(".best").textContent = b ? `Cao nhất: ${b}/${qs.length}` : "";
+  }
+  box.onclick = e => {
+    if (e.target.closest(".rs")) { render(); return; }
+    const b = e.target.closest(".opt"); if (!b) return;
+    const qd = b.closest(".q"), i = +qd.dataset.q, j = +b.dataset.j, x = qs[i];
+    if (i in answers) return;
+    answers[i] = j === x.a;
+    qd.querySelectorAll(".opt").forEach((o, k) => { o.disabled = true; if (k === x.a) o.classList.add("right"); else if (k === j) o.classList.add("wrong"); });
+    const w = qd.querySelector(".why"); w.hidden = false; w.textContent = (j === x.a ? "Đúng. " : "Chưa đúng. ") + x.why;
+    upd();
+  };
+  render();
+}
+
+/* ================= Link văn bản tới Thư Viện Pháp Luật ================= */
+const TVPL = "https://thuvienphapluat.vn/van-ban/";
+const LAWS = [
+  [/Bộ luật Lao động(?: 2019)?|BLLĐ(?: 2019)?/g, TVPL + "Lao-dong-Tien-luong/Bo-Luat-lao-dong-2019-333670.aspx"],
+  [/NĐ 145\/2020(?:\/NĐ-CP)?/g, TVPL + "Lao-dong-Tien-luong/Nghi-dinh-145-2020-ND-CP-huong-dan-Bo-luat-Lao-dong-ve-dieu-kien-lao-dong-quan-he-lao-dong-459400.aspx"],
+  [/NĐ 293\/2025(?:\/NĐ-CP)?/g, TVPL + "Lao-dong-Tien-luong/Nghi-dinh-293-2025-ND-CP-quy-dinh-muc-luong-toi-thieu-lao-dong-lam-viec-theo-hop-dong-lao-dong-665866.aspx"],
+  [/NĐ 399\/2026(?:\/NĐ-CP)?/g, "https://thuvienphapluat.vn/lao-dong-tien-luong/nghi-dinh-3992026ndcp-tang-luong-toi-thieu-vung-tu-112027-cu-the-ra-sao-67845.html"],
+  [/NĐ 161\/2026(?:\/NĐ-CP)?/g, TVPL + "Lao-dong-Tien-luong/Nghi-dinh-161-2026-ND-CP-muc-luong-co-so-doi-voi-can-bo-cong-chuc-vien-chuc-luc-luong-vu-trang-705681.aspx"],
+  [/NĐ 73\/2024(?:\/NĐ-CP)?/g, TVPL + "Lao-dong-Tien-luong/Nghi-dinh-73-2024-ND-CP-muc-luong-co-so-che-do-tien-thuong-can-bo-cong-chuc-luc-luong-vu-trang-615447.aspx"],
+  [/Luật BHXH(?: 41\/2024(?:\/QH15)?| 2024)|Luật Bảo hiểm xã hội 2024/g, TVPL + "Bao-hiem/Luat-Bao-hiem-xa-hoi-2024-557190.aspx"],
+  [/NĐ 158\/2025(?:\/NĐ-CP)?/g, TVPL + "Bao-hiem/Nghi-dinh-158-2025-ND-CP-huong-dan-Luat-Bao-hiem-xa-hoi-ve-bao-hiem-xa-hoi-bat-buoc-634792.aspx"],
+  [/Luật BHYT(?: sửa đổi)?(?: 51\/2024(?:\/QH15)?)?/g, TVPL + "Bao-hiem/Luat-Bao-hiem-y-te-sua-doi-2024-505750.aspx"],
+  [/Luật Việc làm(?: 74\/2025(?:\/QH15)?| 2025)?/g, TVPL + "Lao-dong-Tien-luong/Luat-Viec-lam-2025-so-74-2025-QH15-530912.aspx"],
+  [/NĐ 374\/2025(?:\/NĐ-CP)?/g, TVPL + "Bao-hiem/Nghi-dinh-374-2025-ND-CP-huong-dan-Luat-Viec-lam-ve-bao-hiem-that-nghiep-688344.aspx"],
+  [/Luật Thuế (?:TNCN|thu nhập cá nhân)(?: 109\/2025(?:\/QH15)?| 2025)?|Luật 109\/2025(?:\/QH15)?/g, TVPL + "Thue-Phi-Le-Phi/Luat-Thue-thu-nhap-ca-nhan-2025-so-109-2025-QH15-665870.aspx"],
+  [/NQ 110\/2025(?:\/UBTVQH15)?/g, TVPL + "Thue-Phi-Le-Phi/Nghi-quyet-110-2025-UBTVQH15-muc-giam-tru-gia-canh-thue-thu-nhap-ca-nhan-665865.aspx"],
+  [/Luật Công đoàn(?: 50\/2024(?:\/QH15)?| 2024)?/g, TVPL + "Doanh-nghiep/Luat-Cong-doan-2024-445264.aspx"],
+  [/NĐ 105\/2026(?:\/NĐ-CP)?/g, TVPL + "Lao-dong-Tien-luong/Nghi-dinh-105-2026-ND-CP-huong-dan-Luat-Cong-doan-ve-tai-chinh-cong-doan-700039.aspx"],
+  [/Luật An toàn, vệ sinh lao động(?: 2015)?/g, TVPL + "Lao-dong-Tien-luong/Luat-an-toan-ve-sinh-lao-dong-2015-281961.aspx"]
+];
+function lawUrl(text) { for (const [re, url] of LAWS) { re.lastIndex = 0; if (re.test(text)) return url; } return null; }
+function linkifyLaws(root) {
+  // nhãn luật ở đầu bài
+  root.querySelectorAll("span.law").forEach(s => {
+    const url = lawUrl(s.textContent); if (!url) return;
+    const a = document.createElement("a"); a.className = "law"; a.href = url; a.target = "_blank"; a.rel = "noopener";
+    a.title = "Mở văn bản trên Thư Viện Pháp Luật"; a.textContent = s.textContent; s.replaceWith(a);
+  });
+  // tên văn bản trong nội dung
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n =>
+    n.parentElement.closest("a,script,button,.formula,h1,h2,h3,.toc,summary") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+  nodes.forEach(node => {
+    const t = node.nodeValue; const hits = [];
+    LAWS.forEach(([re, url]) => { re.lastIndex = 0; let m; while ((m = re.exec(t))) hits.push([m.index, m[0], url]); });
+    if (!hits.length) return;
+    hits.sort((a, b) => a[0] - b[0] || b[1].length - a[1].length);
+    const frag = document.createDocumentFragment(); let pos = 0;
+    hits.forEach(([i, s, url]) => {
+      if (i < pos) return;
+      frag.append(t.slice(pos, i));
+      const a = document.createElement("a"); a.className = "lawlink"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = s;
+      a.title = "Mở văn bản trên Thư Viện Pháp Luật"; frag.append(a); pos = i + s.length;
+    });
+    frag.append(t.slice(pos)); node.replaceWith(frag);
+  });
+}
+
+/* ================= Hình minh họa ================= */
+const fmtV = (v, u) => u === "%" ? (Math.round(v * 10) / 10).toLocaleString("vi-VN") + "%"
+  : u === "tháng" ? v + " tháng"
+  : v >= 1e6 ? (Math.round(v / 1e4) / 100).toLocaleString("vi-VN") + " tr" : new Intl.NumberFormat("vi-VN").format(v) + "đ";
+function renderFig(spec) {
+  const u = spec.unit || "đ"; let h = "";
+  if (spec.type === "stack") {
+    const max = Math.max(...spec.rows.map(r => r.segs.reduce((s, x) => s + x.v, 0)));
+    spec.rows.forEach(r => {
+      const tot = r.segs.reduce((s, x) => s + x.v, 0);
+      h += `<div class="st-row"><div class="st-label"><span>${esc(r.label)}</span><span>${fmtV(r.total ?? tot, u)}</span></div>
+        <div class="st-bar" style="width:${(tot / max * 100).toFixed(2)}%">${r.segs.map(s => { const w = s.v / tot * 100;
+          return `<div class="st-seg k${s.c}" style="flex:0 0 ${w.toFixed(3)}%" title="${esc(s.t)}: ${fmtV(s.v, u)}">${w > 20 ? esc(s.short || fmtV(s.v, u)) : ""}</div>`; }).join("")}</div>
+        <div class="legend">${r.segs.map(s => `<span><i class="k${s.c}"></i>${esc(s.t)} <b>${fmtV(s.v, u)}</b></span>`).join("")}</div></div>`;
+    });
+  } else if (spec.type === "range") {
+    const lo = spec.from, hi = spec.to, p = v => ((v - lo) / (hi - lo) * 100).toFixed(2) + "%";
+    h += `<div class="rg"><div class="rg-track"></div>`;
+    (spec.bands || []).forEach(b => { h += `<div class="rg-band k${b.c}" style="left:${p(b.a)};width:calc(${p(b.b)} - ${p(b.a)});opacity:.55"></div>`; });
+    spec.ticks.forEach(t => { h += `<div class="rg-tick" style="left:${p(t.v)}"></div><div class="rg-tl" style="left:${p(t.v)}">${esc(t.t)}<br>${fmtV(t.v, u)}</div>`; });
+    spec.marks.forEach((m, i) => { h += `<div class="rg-mark" style="left:${p(m.v)};color:var(--c${m.c})"><b class="k${m.c}">${i + 1}</b><i></i></div>`; });
+    h += `</div><div class="legend">${spec.marks.map((m, i) => `<span><i class="k${m.c}"></i>${i + 1}. ${esc(m.t)} <b>${fmtV(m.v, u)}</b></span>`).join("")}</div>`;
+  } else if (spec.type === "vbars") {
+    const max = spec.max || Math.max(...spec.items.map(x => x.v), ...(spec.refs || []).map(r => r.v));
+    const many = spec.items.length > 8;
+    h += `<div class="vb">` + spec.items.map(x => `<div class="vb-col"><span class="vb-val">${!many || x.v / max > 0.1 ? fmtV(x.v, u) : ""}</span><div class="vb-bar k${x.c || 1}" style="height:${(x.v / max * 100).toFixed(2)}%"></div></div>`).join("")
+      + (spec.refs || []).map((r, i) => `<div class="vb-ref" style="bottom:${(r.v / max * 100).toFixed(2)}%"><span style="${i % 2 ? "left:0;right:auto" : ""}">${esc(r.t)}</span></div>`).join("") + `</div>`
+      + `<div class="vb-x">${spec.items.map(x => `<span title="${esc(x.t)}">${esc(x.t)}</span>`).join("")}</div>`;
+  } else if (spec.type === "flow") {
+    h += `<div class="fl">` + spec.cols.map((c, i) => (i ? `<div class="fl-ar" aria-hidden="true">→</div>` : "") +
+      `<div class="fl-col ${i === 1 ? "fl-mid" : ""}"><div class="fl-h">${esc(c.title)}</div>${c.items.map(it => `<div class="fl-i">${esc(it[0])}${it[1] ? `<small>${esc(it[1])}</small>` : ""}</div>`).join("")}</div>`).join("") + `</div>`;
+  } else if (spec.type === "timeline") {
+    h += `<div class="tl ${spec.vertical ? "v" : ""}">` + spec.items.map((it, i) =>
+      `<div class="tl-i" style="border-top-color:var(--c${it.c || 1})"><b>${spec.vertical ? "" : (i + 1) + ". "}${esc(it.k || "")}</b>${esc(it.t)}${it.s ? `<small>${esc(it.s)}</small>` : ""}</div>`).join("") + `</div>`;
+  }
+  return `<figure class="fig" role="group" aria-label="${esc(spec.title)}"><div class="fig-title">${esc(spec.title)}</div>${h}${spec.caption ? `<figcaption>${esc(spec.caption)}</figcaption>` : ""}</figure>`;
+}
+function hydrateFigs(root) {
+  root.querySelectorAll("[data-fig]").forEach(el => {
+    try { el.outerHTML = renderFig(JSON.parse(el.querySelector("script").textContent)); } catch (e) { el.remove(); }
+  });
+}
+
+/* ================= Nạp bài học ================= */
+const partCache = {};
+async function getPart(n) {
+  if (!partCache[n]) partCache[n] = fetch(`lessons/p${n}.html`).then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(t => { const tpl = document.createElement("template"); tpl.innerHTML = t; return tpl.content; })
+    .catch(e => { delete partCache[n]; throw e; });
+  return partCache[n];
+}
+async function showLesson(id) {
+  const l = byId[id], box = $("lessonBox"), p = COURSE[l.part - 1];
+  box.innerHTML = `<div class="loading">Đang tải bài…</div>`;
+  let art;
+  try { art = (await getPart(l.part)).querySelector(`article[data-lesson="${id}"]`); }
+  catch (e) { box.innerHTML = `<div class="note warn"><b>Không tải được bài.</b> Kiểm tra kết nối mạng rồi tải lại trang.</div>`; return; }
+  if (location.hash.slice(1) !== id) return;
+  const i = LESSONS.indexOf(l), prev = LESSONS[i - 1], next = LESSONS[i + 1];
+  const arrowL = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>`;
+  const arrowR = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>`;
+  const pager = `<nav class="pager" aria-label="Chuyển bài">${prev ? `<a href="#${prev.id}">${arrowL}Bài trước</a>` : ""}${next ? `<a class="nx" href="#${next.id}">Bài tiếp${arrowR}</a>` : `<a class="nx" href="#">Về chương trình học${arrowR}</a>`}</nav>`;
+  const list = p.lessons.map(([lid, t]) => `<a href="#${lid}"${lid === id ? ' class="cur" aria-current="page"' : ""}><span class="n">${lessonNo(byId[lid])}</span><span>${esc(t)}</span></a>`).join("");
+  box.innerHTML = `<nav class="crumbs" aria-label="Vị trí"><a href="#">Bài học</a><span aria-hidden="true">/</span><a href="#${p.lessons[0][0]}">Phần ${l.part} · ${esc(p.title)}</a><span aria-hidden="true">/</span><span>${l.id.endsWith("kt") ? "Kiểm tra" : "Bài " + lessonNo(l)}</span></nav>
+    <div class="lesson-wrap"><article class="lesson-main">${coverHTML(l, true)}<div class="lesson-body" id="lessonBody"></div></article>
+    <aside class="lesson-side"><div class="sbox side-toc" id="sideToc" hidden><h2>Trong bài này</h2><div></div></div>
+    <div class="sbox side-list"><h2>Phần ${l.part} · ${esc(p.title)}</h2>${list}</div></aside></div>`;
+  const body = $("lessonBody");
+  if (art) body.append(art.cloneNode(true)); else body.innerHTML = `<div class="note info">Bài này đang được viết.</div>`;
+  body.insertAdjacentHTML("beforeend", pager);
+  hydrateFigs(box);
+  linkifyLaws(body);
+  // file Excel
+  box.querySelectorAll("[data-file]").forEach(el => { el.outerHTML = xlsxCard(el.dataset.file, el.dataset.label); });
+  // quiz
+  box.querySelectorAll("[data-quiz]").forEach(el => {
+    const js = el.querySelector("script[type='application/json']");
+    try { const qs = JSON.parse(js.textContent); const d = document.createElement("div"); el.replaceWith(d); mountQuiz(d, qs, id); } catch (e) {}
+  });
+  // mục lục trong bài
+  const toc = body.querySelector(".toc"), heads = [...body.querySelectorAll("h2")], side = $("sideToc");
+  const go = e => { const b = e.target.closest("button[data-i]"); if (!b) return;
+    heads[+b.dataset.i].scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+  if (heads.length > 1) {
+    const btns = heads.map((h, k) => `<button type="button" data-i="${k}">${esc(h.textContent)}</button>`).join("");
+    if (toc) { toc.innerHTML = `<div class="toc-title">Trong bài này</div>` + btns; toc.onclick = go; }
+    side.hidden = false; side.querySelector("div").innerHTML = btns; side.onclick = go;
+  } else if (toc) toc.remove();
+}
+
+/* ================= Router ================= */
+const pages = [...document.querySelectorAll("[data-page]")];
+function route() {
+  let id = location.hash.slice(1) || "home";
+  let page = id;
+  if (byId[id]) page = "lesson";
+  else if (!pages.some(p => p.dataset.page === id)) { id = page = "home"; }
+  pages.forEach(p => p.hidden = p.dataset.page !== page);
+  const navId = byId[id] ? "home" : id;
+  document.querySelectorAll("[data-link]").forEach(a => { const on = a.dataset.link === navId; a.classList.toggle("active", on); if (on) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+  if (page === "lesson") showLesson(id);
+  setMenu(false);
+  window.scrollTo(0, 0);
+}
+window.addEventListener("hashchange", route);
+
+/* ================= Số liệu luật cho công cụ ================= */
+const LAW = {
+  periods: {
+    "2026h1": { lcs: 2340000, mw: [5310000, 4730000, 4140000, 3700000], hint: "Lương cơ sở 2,34 triệu · NĐ 293/2025" },
+    "2026h2": { lcs: 2530000, mw: [5310000, 4730000, 4140000, 3700000], hint: "Lương cơ sở 2,53 triệu · NĐ 161/2026, NĐ 293/2025" },
+    "2027":   { lcs: 2530000, mw: [5700000, 5080000, 4450000, 4040000], hint: "Lương tối thiểu theo NĐ 399/2026. Lương cơ sở giả định giữ 2,53 triệu" }
+  },
+  personal: 15500000, dependant: 6200000,
+  brackets: [[10e6, .05], [30e6, .10], [60e6, .20], [100e6, .30], [Infinity, .35]],
+  emp: { bhxh: .08, bhyt: .015, bhtn: .01 }, er: { bhxh: .175, bhyt: .03, bhtn: .01, kpcd: .02 }
+};
+/* CALC-START */
+function pitBreakdown(t) {
+  const parts = []; let prev = 0;
+  for (const [cap, rate] of LAW.brackets) { if (t > prev) { const amt = Math.min(t, cap) - prev; parts.push({ amt, rate, tax: Math.round(amt * rate) }); } prev = cap; }
+  return parts;
+}
+function calcSalary({ gross, insured, region, npt, period }) {
+  const p = LAW.periods[period], mw = p.mw[region];
+  const raw = insured == null ? gross : insured, floored = raw < mw, base = Math.max(raw, mw);
+  const capSI = 20 * p.lcs, capUI = 20 * mw, siBase = Math.min(base, capSI), uiBase = Math.min(base, capUI);
+  const emp = { bhxh: Math.round(siBase * LAW.emp.bhxh), bhyt: Math.round(siBase * LAW.emp.bhyt), bhtn: Math.round(uiBase * LAW.emp.bhtn) };
+  const ins = emp.bhxh + emp.bhyt + emp.bhtn, deduct = LAW.personal + LAW.dependant * npt;
+  const taxable = Math.max(0, gross - ins - deduct), parts = pitBreakdown(taxable), tax = parts.reduce((s, x) => s + x.tax, 0);
+  const er = { bhxh: Math.round(siBase * LAW.er.bhxh), bhyt: Math.round(siBase * LAW.er.bhyt), bhtn: Math.round(uiBase * LAW.er.bhtn), kpcd: Math.round(siBase * LAW.er.kpcd) };
+  const erTotal = er.bhxh + er.bhyt + er.bhtn + er.kpcd;
+  return { mw, base, floored, capped: base > capSI, capSI, emp, ins, deduct, taxable, parts, tax, net: gross - ins - tax, er, erTotal, cost: gross + erTotal };
+}
+/* CALC-END */
+const fmt = n => new Intl.NumberFormat("vi-VN").format(Math.round(n));
+const parseMoney = s => parseInt(String(s).replace(/\D/g, ""), 10) || 0;
+let region = 0;
+[$("gross"), $("insured")].forEach(el => el.addEventListener("input", () => { const v = parseMoney(el.value); el.value = v ? fmt(v) : ""; renderCalc(); }));
+$("customIns").addEventListener("change", e => { $("insured").hidden = $("insHint").hidden = !e.target.checked; renderCalc(); });
+$("region").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; region = +b.dataset.v;
+  $("region").querySelectorAll("button").forEach(x => x.setAttribute("aria-pressed", x === b)); renderCalc(); });
+$("npt").addEventListener("change", renderCalc); $("period").addEventListener("change", renderCalc);
+function row(label, val, cls = "") { return `<div class="slip-row ${cls}"><span>${label}</span><span>${val}</span></div>`; }
+function renderCalc() {
+  const gross = parseMoney($("gross").value), period = $("period").value;
+  $("periodHint").textContent = LAW.periods[period].hint;
+  const npt = +$("npt").value, insured = $("customIns").checked ? parseMoney($("insured").value) : null;
+  if (!gross) { $("slip").innerHTML = `<div class="empty">Nhập lương Gross để xem phiếu lương.</div>`; return; }
+  const r = calcSalary({ gross, insured, region, npt, period });
+  let h = `<div class="slip-head"><span><b>Phiếu lương mẫu</b><br>Vùng ${["I", "II", "III", "IV"][region]} · ${npt} người phụ thuộc</span><span>${$("period").selectedOptions[0].text}</span></div><div class="slip-sec">Người lao động</div>`;
+  h += row("Lương Gross", fmt(gross)) + row("Lương đóng bảo hiểm", fmt(r.base), "sub");
+  h += row("BHXH 8%", "−" + fmt(r.emp.bhxh), "minus") + row("BHYT 1,5%", "−" + fmt(r.emp.bhyt), "minus") + row("BHTN 1%", "−" + fmt(r.emp.bhtn), "minus");
+  h += row("Giảm trừ gia cảnh", fmt(r.deduct), "sub") + row("Thu nhập tính thuế", fmt(r.taxable), "sub") + row("Thuế TNCN", r.tax ? "−" + fmt(r.tax) : "0", "minus");
+  r.parts.forEach((x, i) => { h += row(`Bậc ${i + 1}: ${fmt(x.amt)} × ${x.rate * 100}%`, fmt(x.tax), "sub"); });
+  h += `<div class="slip-net"><span>Lương Net</span><span>${fmt(r.net)}</span></div>`;
+  if (r.floored) h += `<div class="note warn" style="margin:12px 16px"><b>Lưu ý:</b> lương đóng bảo hiểm thấp hơn lương tối thiểu vùng (${fmt(r.mw)}đ), công cụ đã tính theo mức tối thiểu.</div>`;
+  if (r.capped) h += `<div class="note info" style="margin:12px 16px">BHXH, BHYT đã áp trần ${fmt(r.capSI)}đ.</div>`;
+  h += `<div class="slip-er"><div class="slip-sec">Doanh nghiệp đóng thêm</div>` + row("BHXH 17,5%", fmt(r.er.bhxh)) + row("BHYT 3%", fmt(r.er.bhyt)) + row("BHTN 1%", fmt(r.er.bhtn)) + row("Kinh phí công đoàn 2%", fmt(r.er.kpcd)) + row("Tổng chi phí doanh nghiệp", fmt(r.cost), "total") + `</div>`;
+  $("slip").innerHTML = h;
+}
+
+/* ================= Từ điển ================= */
+const GLOSS = [
+  ["Gross salary", "Lương gộp", "Tổng thu nhập trước khi trừ bảo hiểm và thuế TNCN."],
+  ["Net salary / Take-home pay", "Lương thực nhận", "Số tiền về tài khoản sau khi trừ bảo hiểm và thuế."],
+  ["Base salary", "Lương cơ bản", "Phần lương cố định theo công việc, chức danh trong hợp đồng."],
+  ["Allowance", "Phụ cấp", "Khoản bù cho điều kiện làm việc, trách nhiệm, hoặc hỗ trợ chi phí."],
+  ["Bonus", "Thưởng", "Khoản trả thêm theo kết quả công việc hoặc kết quả kinh doanh."],
+  ["13th-month salary", "Lương tháng 13", "Thưởng cuối năm theo thỏa thuận hoặc quy chế, luật không bắt buộc."],
+  ["Commission", "Hoa hồng", "Khoản trả theo doanh số, thường dùng cho nhân viên kinh doanh."],
+  ["Labor contract", "Hợp đồng lao động", "Thỏa thuận về việc làm có trả lương, điều kiện làm việc, quyền và nghĩa vụ hai bên."],
+  ["Probation", "Thử việc", "Giai đoạn làm thử, lương ít nhất 85% lương chính thức."],
+  ["Internal labor regulations", "Nội quy lao động", "Quy định về kỷ luật lao động, bắt buộc có văn bản khi từ 10 người trở lên."],
+  ["Collective bargaining agreement", "Thỏa ước lao động tập thể", "Thỏa thuận giữa tập thể người lao động và doanh nghiệp, có lợi hơn luật."],
+  ["Standard working days", "Ngày công chuẩn", "Số ngày làm việc dùng để chia lương tháng, do quy chế lương quy định."],
+  ["Timesheet", "Bảng chấm công", "Ghi nhận ngày công, nghỉ phép, làm thêm của từng người trong kỳ."],
+  ["Overtime (OT)", "Làm thêm giờ", "Trả ít nhất 150% ngày thường, 200% ngày nghỉ tuần, 300% ngày lễ."],
+  ["Annual leave", "Phép năm", "12 ngày mỗi năm với điều kiện làm việc bình thường."],
+  ["Severance allowance", "Trợ cấp thôi việc", "Nửa tháng lương cho mỗi năm làm việc không đóng BHTN."],
+  ["Job-loss allowance", "Trợ cấp mất việc làm", "1 tháng lương mỗi năm, ít nhất 2 tháng, khi doanh nghiệp tái cơ cấu."],
+  ["Payroll", "Bảng lương / quy trình tính lương", "Toàn bộ việc tính và chi trả lương trong một kỳ."],
+  ["Payslip", "Phiếu lương", "Bảng chi tiết từng khoản thu nhập và khấu trừ của một người."],
+  ["Minimum wage", "Lương tối thiểu vùng", "Mức lương thấp nhất được trả, chia 4 vùng. Cũng là sàn đóng BHXH."],
+  ["Statutory base salary", "Lương cơ sở", "Mức Nhà nước quy định, dùng tính trần BHXH, BHYT (20 lần)."],
+  ["Reference level", "Mức tham chiếu", "Mức dùng tính một số chế độ BHXH theo Luật 2024, hiện bằng lương cơ sở."],
+  ["Social insurance (SI)", "Bảo hiểm xã hội", "Quỹ chi trả hưu trí, ốm đau, thai sản, tai nạn lao động, tử tuất."],
+  ["Health insurance (HI)", "Bảo hiểm y tế", "Chi trả chi phí khám chữa bệnh theo quy định."],
+  ["Unemployment insurance (UI)", "Bảo hiểm thất nghiệp", "Trợ cấp khi mất việc, hỗ trợ học nghề, tìm việc."],
+  ["Occupational accident", "Tai nạn lao động", "Tai nạn xảy ra trong quá trình lao động, gắn với công việc."],
+  ["Survivorship allowance", "Trợ cấp tuất", "Trả cho thân nhân khi người tham gia BHXH chết."],
+  ["Trade union fee", "Kinh phí công đoàn", "Doanh nghiệp đóng 2% quỹ lương đóng BHXH."],
+  ["Personal income tax (PIT)", "Thuế thu nhập cá nhân", "Thuế đánh trên thu nhập, với tiền lương tính theo biểu lũy tiến 5 bậc."],
+  ["Tax resident", "Cá nhân cư trú", "Ở Việt Nam từ 183 ngày trong năm hoặc có nơi ở thường xuyên."],
+  ["Taxable income", "Thu nhập chịu thuế", "Tổng thu nhập trừ các khoản được miễn thuế."],
+  ["Assessable income", "Thu nhập tính thuế", "Thu nhập chịu thuế trừ bảo hiểm bắt buộc và giảm trừ gia cảnh."],
+  ["Family deduction", "Giảm trừ gia cảnh", "15,5 triệu cho bản thân và 6,2 triệu cho mỗi người phụ thuộc mỗi tháng."],
+  ["Dependant", "Người phụ thuộc", "Con, cha mẹ, vợ hoặc chồng đủ điều kiện mà người nộp thuế đang nuôi dưỡng."],
+  ["Tax finalization", "Quyết toán thuế", "Tính lại số thuế cả năm để nộp thêm hoặc được hoàn."],
+  ["Pay grade", "Bậc lương / ngạch", "Nhóm các vị trí có giá trị công việc tương đương."],
+  ["Salary range", "Khoảng lương", "Mức min – max của một grade."],
+  ["Range spread", "Độ rộng khoảng lương", "(Max − Min) ÷ Min, thường 30–50% với nhân viên."],
+  ["Midpoint", "Điểm giữa", "Mức giữa khoảng lương, thường gần trung vị thị trường."],
+  ["Compa-ratio", "Tỷ số so sánh lương", "Lương hiện tại chia midpoint. 1,0 nghĩa là bằng điểm giữa."],
+  ["Range penetration", "Vị trí trong khoảng lương", "(Lương − Min) ÷ (Max − Min)."],
+  ["Merit increase", "Tăng lương theo hiệu suất", "Mức tăng dựa trên đánh giá và vị trí trong khoảng lương."],
+  ["Merit matrix", "Ma trận tăng lương", "Bảng tỷ lệ tăng lương theo kết quả đánh giá và compa-ratio."],
+  ["Job evaluation", "Đánh giá giá trị công việc", "Chấm điểm vị trí để xếp grade, ví dụ phương pháp chấm điểm yếu tố."],
+  ["Competency framework", "Khung năng lực", "Danh sách năng lực và cấp độ yêu cầu cho từng vị trí."],
+  ["KPI", "Chỉ số đo lường hiệu suất", "Chỉ tiêu định lượng để đánh giá kết quả công việc."],
+  ["Salary survey / Benchmarking", "Khảo sát lương thị trường", "So sánh lương công ty với thị trường theo vị trí."],
+  ["3P", "Lương 3P", "Trả lương theo Position, Person, Performance."],
+  ["Total Rewards", "Tổng đãi ngộ", "Gồm lương, phúc lợi, sức khỏe, phát triển và ghi nhận."],
+  ["Flexible benefits", "Phúc lợi linh hoạt", "Nhân viên tự chọn phúc lợi trong một ngân sách."]
+];
+const norm = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
+function renderGloss() {
+  const q = norm($("glq").value.trim()), list = GLOSS.filter(g => !q || norm(g.join(" ")).includes(q));
+  $("glList").innerHTML = list.length ? list.map(g => `<div class="gl-item"><span class="en">${esc(g[0])}</span> · <span class="vi">${esc(g[1])}</span><p>${esc(g[2])}</p></div>`).join("")
+    : `<div class="empty">Không tìm thấy thuật ngữ nào khớp. Thử gõ không dấu hoặc từ tiếng Anh.</div>`;
+}
+$("glq").addEventListener("input", renderGloss);
+
+/* ================= Phiếu lương mẫu ở trang chủ ================= */
+function renderHeroSlip() {
+  const g = 30000000, r = calcSalary({ gross: g, insured: null, region: 0, npt: 0, period: "2026h2" });
+  const rw = (a, b, c = "") => `<div class="sp-row ${c}"><span>${a}</span><span>${b}</span></div>`;
+  $("heroSlip").innerHTML = `<div class="sp-head"><b>Phiếu lương tháng 12/2026</b><span>Vùng I · 0 người phụ thuộc</span></div>` +
+    rw("Lương Gross", fmt(g)) + rw("BHXH 8%", "−" + fmt(r.emp.bhxh)) + rw("BHYT 1,5%", "−" + fmt(r.emp.bhyt)) + rw("BHTN 1%", "−" + fmt(r.emp.bhtn)) +
+    rw("Giảm trừ bản thân", fmt(r.deduct), "sub") + rw("Thu nhập tính thuế", fmt(r.taxable), "sub") + rw("Thuế TNCN", "−" + fmt(r.tax)) +
+    `<div class="sp-net"><span>Thực nhận</span><span>${fmt(r.net)}</span></div>` +
+    `<div class="sp-foot">Doanh nghiệp đóng thêm ${fmt(r.erTotal)}đ · tổng chi phí ${fmt(r.cost)}đ</div><span class="sp-stamp" aria-hidden="true">ĐÃ DUYỆT</span>`;
+}
+linkifyLaws(document.querySelector('[data-page="van-ban"]'));
+renderCalc(); renderGloss(); renderHeroSlip(); route();
+</script>
+
+</body>
+</html>

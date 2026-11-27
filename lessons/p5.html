@@ -1,0 +1,197 @@
+<!-- Phần 5 · Chấm công và Payroll -->
+
+<article data-lesson="b5-1" data-min="10">
+  <div class="tldr"><strong>Tóm tắt</strong>Bảng chấm công là đầu vào của bảng lương. Công ty thương mại, dịch vụ thường chấm theo ngày; công ty sản xuất chấm theo ca và giờ. Bài hướng dẫn hệ ký hiệu, công thức tổng hợp và cách kiểm tra.</div>
+  <div class="toc"></div>
+  <h2>Hệ ký hiệu</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Ký hiệu</th><th>Ý nghĩa</th><th class="r">Công hưởng lương</th></tr>
+    <tr><td>X</td><td>Đi làm cả ngày</td><td class="r">1</td></tr>
+    <tr><td>N</td><td>Làm nửa ngày, nửa ngày nghỉ không lương</td><td class="r">0,5</td></tr>
+    <tr><td>P</td><td>Nghỉ phép năm</td><td class="r">1</td></tr>
+    <tr><td>L</td><td>Nghỉ lễ, Tết</td><td class="r">1</td></tr>
+    <tr><td>R</td><td>Nghỉ việc riêng có lương (cưới, tang)</td><td class="r">1</td></tr>
+    <tr><td>KL</td><td>Nghỉ không lương</td><td class="r">0</td></tr>
+    <tr><td>Ô</td><td>Nghỉ ốm hưởng BHXH</td><td class="r">0, quỹ BHXH trả</td></tr>
+    <tr><td>TS</td><td>Nghỉ thai sản</td><td class="r">0, quỹ BHXH trả</td></tr>
+    <tr><td>CN</td><td>Ngày nghỉ hằng tuần</td><td class="r">–</td></tr>
+  </table></div>
+  <p>Ký hiệu phải được quy định trong quy chế và dùng thống nhất. Trong Excel nên khóa ô bằng Data Validation dạng danh sách để không ai gõ sai.</p>
+
+  <h2>Chấm công ở công ty thương mại, dịch vụ</h2>
+  <ul>
+    <li>Chấm theo ngày, dữ liệu từ máy chấm công vân tay, khuôn mặt hoặc ứng dụng.</li>
+    <li>Giờ hành chính, nghỉ Chủ nhật (có nơi nghỉ thêm chiều thứ Bảy).</li>
+    <li><b>Đi muộn, về sớm:</b> chỉ trừ lương tương ứng thời gian không làm việc nếu quy chế có quy định; không được phạt tiền.</li>
+    <li><b>Công tác, làm việc từ xa:</b> ghi ký hiệu riêng (CT, WFH), vẫn tính công.</li>
+    <li>Làm thêm giờ phải có phiếu đề nghị được duyệt, tổng hợp số giờ theo loại ngày.</li>
+  </ul>
+
+  <h2>Chấm công ở công ty sản xuất</h2>
+  <ul>
+    <li><b>Theo ca:</b> ca 1 (6h–14h), ca 2 (14h–22h), ca 3 (22h–6h). Ca 3 là giờ làm đêm, cộng thêm ít nhất 30%.</li>
+    <li><b>Theo giờ:</b> ghi số giờ làm thực tế mỗi ngày, tách giờ bình thường, giờ làm thêm, giờ làm đêm.</li>
+    <li><b>Theo sản phẩm:</b> ngoài ngày công còn có bảng sản lượng. Lương = đơn giá × số sản phẩm đạt chuẩn.</li>
+    <li><b>Ngừng việc:</b> do mất điện, thiếu nguyên liệu… ghi ký hiệu riêng để tính lương ngừng việc theo Điều 99.</li>
+    <li>Kiểm tra giới hạn 40 giờ làm thêm mỗi tháng cho từng người.</li>
+  </ul>
+  <div class="example"><b>Ví dụ</b>Công nhân lương 6.500.000đ, tháng có 20 ca ngày và 6 ca 3. Đơn giá giờ = 6.500.000 ÷ 26 ÷ 8 = 31.250đ. Phụ cấp ca đêm = 31.250 × 6 × 8 × 30% = 450.000đ.</div>
+
+  <h2>Công thức tổng hợp</h2>
+  <div class="formula">Ngày đi làm = COUNTIF(C6:AF6;"X")</div>
+  <div class="formula">Công hưởng lương = X + 0,5 × N + P + L + R</div>
+  <div class="formula">Kiểm tra = X + N + P + L + R + KL + Ô + TS (phải bằng số ngày làm việc trong tháng)</div>
+  <p>Tháng 9/2026 có 30 ngày, 4 Chủ nhật, nên có 26 ngày làm việc, gồm 2 ngày nghỉ lễ Quốc khánh (1/9 và 2/9). Tổng các ký hiệu của mỗi người phải bằng số ngày phải làm: 26 với người làm cả tháng, ít hơn với người vào làm giữa tháng (ngày chưa vào làm ghi "–").</p>
+  <div class="example"><b>Kết quả từ file bài tập</b>
+    <ul>
+      <li>Phạm Thu Dung: 21 X, 2 L, 3 KL → công hưởng lương 23.</li>
+      <li>Vũ Thị Hà: 21 X, 2 L, 3 Ô → công hưởng lương 23; 3 ngày Ô do quỹ BHXH trả.</li>
+      <li>Lê Hoàng Cường: 23 X, 1 N, 2 L → 25,5 công.</li>
+    </ul></div>
+  <h2>Kiểm tra trước khi chốt</h2>
+  <ul>
+    <li>Cột kiểm tra khớp số ngày làm việc của tháng.</li>
+    <li>Ngày P không vượt số phép còn lại của người đó.</li>
+    <li>Ngày Ô, TS có giấy tờ hưởng BHXH đi kèm.</li>
+    <li>Trưởng bộ phận đã xác nhận bảng công.</li>
+  </ul>
+  <div data-file="01-bang-cham-cong.xlsx"></div>
+  <div class="remember"><strong>Ghi nhớ</strong>Ký hiệu thống nhất, khóa bằng danh sách. Công hưởng lương không gồm KL, Ô, TS. Luôn có cột kiểm tra tổng ngày.</div>
+</article>
+
+<article data-lesson="b5-2" data-min="14">
+  <div class="tldr"><strong>Tóm tắt</strong>Bài này đi qua từng nhóm cột của một bảng lương hoàn chỉnh theo đúng thứ tự tính: thông tin → hợp đồng → công → thu nhập → bảo hiểm → thuế → thực nhận → chi phí doanh nghiệp. Mỗi bước có công thức Excel và ví dụ của nhân viên Nguyễn Văn An.</div>
+  <div class="toc"></div>
+  <h2>Dữ liệu đầu vào</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Nguồn</th><th>Cột</th></tr>
+    <tr><td>Hồ sơ nhân sự</td><td>Mã, họ tên, bộ phận, vùng, số người phụ thuộc</td></tr>
+    <tr><td>Hợp đồng, quyết định lương</td><td>Lương theo HĐ, phụ cấp cố định</td></tr>
+    <tr><td>Bảng chấm công</td><td>Công hưởng lương, giờ làm thêm theo loại ngày</td></tr>
+    <tr><td>Quyết định thưởng</td><td>Thưởng KPI, thưởng khác</td></tr>
+    <tr><td>Bảng tra cứu</td><td>Công chuẩn, lương tối thiểu vùng, trần, tỷ lệ BH, biểu thuế</td></tr>
+  </table></div>
+  <p>Ví dụ xuyên suốt: <b>Nguyễn Văn An</b>, lương 15.000.000đ, phụ cấp 1.000.000đ, 26 công, làm thêm 6 giờ ngày thường, thưởng KPI 1.000.000đ, không có người phụ thuộc, vùng I, tháng 9/2026.</p>
+
+  <h2>Bước 1 · Thu nhập</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Cột</th><th>Công thức</th><th class="r">An</th></tr>
+    <tr><td>Lương theo công</td><td>(Lương + Phụ cấp) ÷ Công chuẩn × Công thực tế</td><td class="r">16.000.000</td></tr>
+    <tr><td>Đơn giá giờ</td><td>(Lương + Phụ cấp) ÷ Công chuẩn ÷ 8</td><td class="r">76.923</td></tr>
+    <tr><td>Tiền làm thêm</td><td>Đơn giá × (giờ thường × 1,5 + giờ CN × 2 + giờ lễ × 3)</td><td class="r">692.308</td></tr>
+    <tr><td>Phần làm thêm miễn thuế</td><td>Đơn giá × (giờ thường × 0,5 + giờ CN × 1 + giờ lễ × 2)</td><td class="r">230.769</td></tr>
+    <tr><td>Tổng thu nhập</td><td>Lương theo công + Làm thêm + Thưởng</td><td class="r">17.692.308</td></tr>
+  </table></div>
+
+  <h2>Bước 2 · Bảo hiểm</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Cột</th><th>Công thức</th><th class="r">An</th></tr>
+    <tr><td>Lương đóng BH</td><td>MAX(Lương + Phụ cấp; Lương tối thiểu vùng)</td><td class="r">16.000.000</td></tr>
+    <tr><td>BHXH 8%</td><td>ROUND(MIN(Lương đóng; Trần BHXH) × 8%; 0)</td><td class="r">1.280.000</td></tr>
+    <tr><td>BHYT 1,5%</td><td>ROUND(MIN(Lương đóng; Trần BHXH) × 1,5%; 0)</td><td class="r">240.000</td></tr>
+    <tr><td>BHTN 1%</td><td>ROUND(MIN(Lương đóng; Trần BHTN) × 1%; 0)</td><td class="r">160.000</td></tr>
+    <tr><td>Tổng bảo hiểm</td><td></td><td class="r">1.680.000</td></tr>
+  </table></div>
+  <p>Lương đóng bảo hiểm tính trên lương theo hợp đồng, không phụ thuộc số công (trừ trường hợp nghỉ từ 14 ngày làm việc trở lên trong tháng thì không đóng).</p>
+
+  <h2>Bước 3 · Thuế TNCN</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Cột</th><th>Công thức</th><th class="r">An</th></tr>
+    <tr><td>Thu nhập chịu thuế</td><td>Tổng thu nhập − Phần làm thêm miễn thuế</td><td class="r">17.461.539</td></tr>
+    <tr><td>Giảm trừ gia cảnh</td><td>15.500.000 + 6.200.000 × Số NPT</td><td class="r">15.500.000</td></tr>
+    <tr><td>Thu nhập tính thuế</td><td>MAX(0; Chịu thuế − Bảo hiểm − Giảm trừ)</td><td class="r">281.539</td></tr>
+    <tr><td>Thuế TNCN</td><td>SUMPRODUCT theo biểu thuế (Bài 4.4)</td><td class="r">14.077</td></tr>
+  </table></div>
+
+  <h2>Bước 4 · Thực nhận và chi phí doanh nghiệp</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Cột</th><th>Công thức</th><th class="r">An</th></tr>
+    <tr><td>Lương thực nhận</td><td>Tổng thu nhập − Bảo hiểm − Thuế − Tạm ứng − Đoàn phí</td><td class="r">15.998.231</td></tr>
+    <tr><td>Doanh nghiệp đóng BH và KPCĐ</td><td>Lương đóng × (17,5% + 3% + 2%) + BHTN 1%</td><td class="r">3.760.000</td></tr>
+    <tr><td>Tổng chi phí doanh nghiệp</td><td>Tổng thu nhập + Phần doanh nghiệp đóng</td><td class="r">21.452.308</td></tr>
+  </table></div>
+  <p>Chi phí thực tế của doanh nghiệp cho anh An cao hơn lương Gross khoảng 21%.</p>
+  <div data-fig><script type="application/json">{"type": "stack", "title": "Tiền lương của anh An tháng 9/2026 đi đâu", "rows": [{"label": "Doanh nghiệp chi ra", "segs": [{"t": "Tổng thu nhập (Gross)", "short": "Gross 17,69 tr", "v": 17692308, "c": 1}, {"t": "Bảo hiểm và KPCĐ doanh nghiệp đóng", "v": 3760000, "c": 4}]}, {"label": "Tổng thu nhập của anh An", "segs": [{"t": "Thực nhận", "short": "Net 16 tr", "v": 15998231, "c": 3}, {"t": "Bảo hiểm 10,5%", "v": 1680000, "c": 2}, {"t": "Thuế TNCN", "v": 14077, "c": 5}]}], "caption": "Doanh nghiệp chi 21,45 triệu, anh An nhận về 16 triệu. Phần chênh lệch là bảo hiểm của hai bên, kinh phí công đoàn và thuế."}</script></div>
+
+
+  <h2>Các trường hợp trong bảng lương mẫu</h2>
+  <ul>
+    <li><b>Đặng Quốc Huy</b> lương 85 triệu: BHXH, BHYT áp trần 50,6 triệu; BHTN chưa vượt trần 106,2 triệu.</li>
+    <li><b>Phạm Thu Dung</b> nghỉ không lương 3 ngày: lương theo công giảm, bảo hiểm vẫn đóng đủ.</li>
+    <li><b>Vũ Thị Hà</b> nghỉ ốm 3 ngày: lương theo công 23 ngày, 3 ngày ốm do BHXH trả riêng.</li>
+    <li><b>Bùi Ngọc Lan</b> làm thêm cả ngày lễ: tiền làm thêm 300%, phần miễn thuế 200%.</li>
+  </ul>
+  <h2>Nguyên tắc dựng file</h2>
+  <ul>
+    <li>Thông số luật ở một sheet riêng, công thức chỉ tham chiếu tới đó.</li>
+    <li>Dữ liệu nhập tay (công, biến động) ở sheet riêng; sheet lương chỉ có công thức.</li>
+    <li>Không gõ số trực tiếp vào công thức (viết <code>×$B$11</code>, không viết <code>×8%</code>).</li>
+    <li>Có dòng tổng và so sánh với tháng trước.</li>
+  </ul>
+  <div data-file="02-bang-luong.xlsx"></div>
+  <div class="remember"><strong>Ghi nhớ</strong>Thu nhập → bảo hiểm → thuế → thực nhận → chi phí doanh nghiệp. Lương đóng BH theo hợp đồng, không theo công. Thông số để một chỗ.</div>
+</article>
+
+<article data-lesson="b5-3" data-min="10">
+  <div class="tldr"><strong>Tóm tắt</strong>Một kỳ lương đi qua 6 bước theo thứ tự cố định. Phần lớn lỗi sinh ra ở dữ liệu đầu vào, không phải ở công thức. Bài có lịch làm việc trong tháng, các trường hợp đặc biệt và checklist trước khi trình duyệt.</div>
+  <div class="toc"></div>
+  <h2>6 bước một kỳ lương</h2>
+  <ol class="steps">
+    <li><div><b>Chốt chấm công</b> và gửi trưởng bộ phận xác nhận.</div></li>
+    <li><div><b>Cập nhật biến động:</b> người mới, nghỉ việc, hết thử việc, tăng lương, thêm người phụ thuộc. Mỗi biến động phải có quyết định hoặc phụ lục làm căn cứ.</div></li>
+    <li><div><b>Tính lương</b> theo <a href="#b5-2">Bài 5.2</a>.</div></li>
+    <li><div><b>Kiểm tra và duyệt:</b> theo checklist, giải thích chênh lệch, trình kế toán trưởng và giám đốc.</div></li>
+    <li><div><b>Chi trả:</b> file chuyển khoản theo mẫu ngân hàng, gửi phiếu lương riêng từng người.</div></li>
+    <li><div><b>Hạch toán và kê khai:</b> gửi kế toán, nộp BHXH và kinh phí công đoàn, kê khai thuế TNCN.</div></li>
+  </ol>
+  <div data-fig><script type="application/json">{"type": "flow", "title": "Dữ liệu chảy qua bảng lương", "cols": [{"title": "Đầu vào", "items": [["Hồ sơ nhân sự", "vùng, số người phụ thuộc"], ["Hợp đồng, quyết định lương", "lương, phụ cấp"], ["Bảng chấm công", "công, giờ làm thêm"], ["Quyết định thưởng", "thưởng KPI"], ["Bảng tra cứu luật", "tỷ lệ, trần, biểu thuế"]]}, {"title": "Bảng lương", "items": [["1. Thu nhập"], ["2. Bảo hiểm"], ["3. Thuế TNCN"], ["4. Thực lĩnh"], ["5. Chi phí doanh nghiệp"]]}, {"title": "Đầu ra", "items": [["Phiếu lương", "gửi từng người"], ["File chuyển khoản", "gửi ngân hàng"], ["Bảng hạch toán", "gửi kế toán"], ["Nộp BHXH, KPCĐ", "cơ quan BHXH"], ["Kê khai thuế TNCN", "cơ quan thuế"]]}], "caption": "Sai ở đầu vào nào thì mọi đầu ra phía sau đều sai, nên bước kiểm tra đầu vào quan trọng hơn kiểm tra công thức."}</script></div>
+
+  <h2>Lịch payroll trong tháng</h2>
+  <p>Ví dụ công ty trả lương ngày 5 tháng sau, chấm công từ ngày 1 đến cuối tháng:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Thời điểm</th><th>Việc</th></tr>
+    <tr><td>Ngày 20–25 tháng N</td><td>Nhắc bộ phận gửi biến động, đề xuất thưởng</td></tr>
+    <tr><td>Ngày cuối tháng N</td><td>Khóa dữ liệu chấm công</td></tr>
+    <tr><td>Ngày 1–2 tháng N+1</td><td>Xác nhận công; cập nhật biến động</td></tr>
+    <tr><td>Ngày 2–3</td><td>Tính lương, tự kiểm tra</td></tr>
+    <tr><td>Ngày 3–4</td><td>Trình duyệt, sửa theo góp ý</td></tr>
+    <tr><td>Ngày 5</td><td>Chuyển lương, gửi phiếu lương</td></tr>
+    <tr><td>Trong tháng N+1</td><td>Nộp BHXH tháng N, kê khai thuế TNCN đúng hạn</td></tr>
+  </table></div>
+  <h2>Trường hợp đặc biệt</h2>
+  <ul>
+    <li><b>Người mới giữa tháng:</b> tính theo công thực tế; kiểm tra có thuộc diện đóng BHXH tháng đó không.</li>
+    <li><b>Người nghỉ việc:</b> lương ngày đã làm, phép chưa nghỉ, trợ cấp, trừ tạm ứng. Thanh toán trong 14 ngày làm việc.</li>
+    <li><b>Tăng lương giữa tháng:</b> tách hai phần theo số công trước và sau ngày hiệu lực.</li>
+    <li><b>Nghỉ thai sản:</b> không trả lương, báo giảm, làm hồ sơ hưởng chế độ.</li>
+    <li><b>Truy lĩnh, truy thu:</b> sai ở tháng trước thì điều chỉnh tháng này, ghi rõ lý do trên phiếu lương.</li>
+  </ul>
+  <h2>Checklist trước khi trình duyệt</h2>
+  <ul>
+    <li>Tổng quỹ lương lệch bao nhiêu so với tháng trước; chênh trên 5% phải giải thích được.</li>
+    <li>Số người = tháng trước + người mới − người nghỉ.</li>
+    <li>Lương đóng bảo hiểm không dưới lương tối thiểu vùng; người lương cao đã áp trần.</li>
+    <li>Giờ làm thêm từng người không quá 40 giờ.</li>
+    <li>Người phụ thuộc được giảm trừ đều đã đăng ký.</li>
+    <li>Không có lương thực nhận âm, bằng 0 hoặc thiếu số tài khoản.</li>
+    <li>Tổng file chuyển khoản bằng tổng lương thực nhận.</li>
+  </ul>
+  <h2>Phiếu lương và bảo mật</h2>
+  <ul>
+    <li>Phiếu lương ghi đủ thu nhập, khấu trừ, số công, thực nhận (Điều 95 BLLĐ).</li>
+    <li>Gửi riêng từng người, đặt mật khẩu nếu gửi file.</li>
+    <li>Lưu file đã duyệt của từng tháng ở dạng chỉ đọc để đối chiếu khi thanh tra, quyết toán.</li>
+  </ul>
+  <div class="remember"><strong>Ghi nhớ</strong>Chấm công → biến động → tính → kiểm tra → chi trả → hạch toán. Kiểm tra đầu vào kỹ hơn công thức. Mọi chênh lệch so với tháng trước phải giải thích được.</div>
+</article>
+
+<article data-lesson="b5-kt" data-min="5">
+  <p class="lead">5 câu về chấm công, bảng lương và quy trình payroll.</p>
+  <div data-quiz><script type="application/json">[
+    {"q":"Ngày ký hiệu Ô (nghỉ ốm hưởng BHXH) có tính vào công hưởng lương không?","o":["Có","Không, quỹ BHXH trả","Tính nửa công","Tùy công ty"],"a":1,"why":"Ngày hưởng BHXH ốm đau thì doanh nghiệp không trả lương."},
+    {"q":"Nhân viên có 23 X, 1 N, 2 L. Công hưởng lương là bao nhiêu?","o":["26","25,5","25","24,5"],"a":1,"why":"23 + 0,5 + 2 = 25,5."},
+    {"q":"Nhân viên nghỉ không lương 3 ngày. Lương đóng bảo hiểm tháng đó thế nào?","o":["Giảm theo số công","Vẫn đóng đủ theo hợp đồng","Không đóng","Đóng theo lương tối thiểu vùng"],"a":1,"why":"Chỉ khi nghỉ từ 14 ngày làm việc trở lên trong tháng mới không đóng."},
+    {"q":"Trong bảng lương, cột nào được tính trước cột thuế TNCN?","o":["Lương thực nhận","Bảo hiểm người lao động đóng","Chi phí doanh nghiệp","File chuyển khoản"],"a":1,"why":"Bảo hiểm được trừ trước khi tính thu nhập tính thuế."},
+    {"q":"Tổng quỹ lương tháng này tăng 8% so với tháng trước. C&B nên làm gì?","o":["Gửi luôn vì đã có công thức","Tìm và giải thích nguyên nhân trước khi trình duyệt","Giảm thưởng cho khớp","Bỏ qua nếu dưới 10%"],"a":1,"why":"Mọi chênh lệch lớn phải giải thích được bằng biến động cụ thể."}
+  ]</script></div>
+</article>

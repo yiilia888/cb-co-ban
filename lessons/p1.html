@@ -1,0 +1,169 @@
+<!-- Phần 1 · Nền tảng -->
+
+<article data-lesson="b1-1" data-min="10">
+  <div class="tldr"><strong>Tóm tắt</strong>C&amp;B (Compensation &amp; Benefits) là mảng nhân sự lo lương, thưởng, phúc lợi, bảo hiểm và thuế cho người lao động. Việc hằng tháng là tính lương đúng, đủ, đúng hạn. Việc hằng năm là thiết kế hệ thống lương công bằng trong nội bộ và cạnh tranh với thị trường.</div>
+  <div class="toc"></div>
+
+  <h2>C&amp;B là gì</h2>
+  <p>Compensation &amp; Benefits dịch sát là "đãi ngộ và phúc lợi". Trong công ty, đây là bộ phận trả lời mọi câu hỏi về tiền của người lao động: được trả bao nhiêu, vì sao trả mức đó, khi nào nhận, bị trừ những khoản gì, được hưởng thêm gì.</p>
+  <ul>
+    <li><b>Compensation (đãi ngộ tài chính):</b> lương cơ bản, phụ cấp, thưởng, tăng lương, tiền làm thêm giờ.</li>
+    <li><b>Benefits (phúc lợi):</b> bảo hiểm bắt buộc, bảo hiểm sức khỏe công ty mua thêm, nghỉ phép, hỗ trợ ăn trưa, đi lại.</li>
+  </ul>
+  <p>Ở tập đoàn nước ngoài, mảng này hay được gọi là <b>Total Rewards</b> (tổng đãi ngộ), gồm cả những thứ không phải tiền như cơ hội phát triển và ghi nhận.</p>
+
+  <h2>Vì sao C&amp;B quan trọng</h2>
+  <ul>
+    <li><b>Chi phí lớn nhất:</b> ở doanh nghiệp dịch vụ, chi phí nhân sự thường chiếm 40–70% tổng chi phí. Sai 1% quỹ lương là sai một khoản tiền rất lớn.</li>
+    <li><b>Rủi ro pháp lý:</b> đóng thiếu BHXH, khấu trừ thuế sai, trả chậm lương đều có thể bị phạt và truy thu.</li>
+    <li><b>Giữ người:</b> nhân viên nghỉ việc khi thấy lương thấp hơn thị trường hoặc không công bằng so với đồng nghiệp.</li>
+    <li><b>Niềm tin:</b> phiếu lương sai một lần, nhân viên sẽ soát lại mọi tháng sau đó.</li>
+  </ul>
+
+  <h2>C&amp;B trong phòng nhân sự</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Mảng</th><th>C&amp;B phối hợp thế nào</th></tr>
+    <tr><td>Tuyển dụng</td><td>C&amp;B đưa khoảng lương để đàm phán offer, tính Gross–Net cho ứng viên</td></tr>
+    <tr><td>Đào tạo, phát triển</td><td>Thăng chức kéo theo xếp lại grade và lương</td></tr>
+    <tr><td>Quản lý hiệu suất</td><td>Kết quả đánh giá KPI là đầu vào cho tăng lương, thưởng</td></tr>
+    <tr><td>Quan hệ lao động</td><td>Chấm dứt hợp đồng cần tính lương cuối, phép chưa nghỉ, trợ cấp</td></tr>
+    <tr><td>Kế toán</td><td>Nhận bảng lương để hạch toán, chi trả, nộp BHXH và thuế</td></tr>
+  </table></div>
+  <p>Ở công ty nhỏ, một người làm cả nhân sự tổng hợp và C&amp;B. Ở công ty lớn, C&amp;B thường tách thành <b>Payroll</b> (vận hành tính lương hằng tháng) và <b>Compensation</b> (thiết kế chính sách, phân tích thị trường).</p>
+
+  <h2>Công việc theo chu kỳ</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Chu kỳ</th><th>Việc chính</th></tr>
+    <tr><td>Hằng tháng</td><td>Chốt chấm công; cập nhật biến động; tính lương; khấu trừ BHXH, thuế; gửi phiếu lương; báo tăng, báo giảm BHXH; nộp tiền BHXH; trả lời thắc mắc</td></tr>
+    <tr><td>Hằng quý</td><td>Kê khai thuế TNCN nếu kê khai theo quý; đối chiếu số đóng BHXH; báo cáo chi phí nhân sự</td></tr>
+    <tr><td>Hằng năm</td><td>Quyết toán thuế TNCN; xét tăng lương; tính thưởng; khảo sát lương thị trường; rà soát thang bảng lương; lập ngân sách nhân sự năm sau</td></tr>
+    <tr><td>Khi phát sinh</td><td>Hồ sơ ốm đau, thai sản, tai nạn lao động; lương nghỉ việc, trợ cấp thôi việc; xác nhận thời gian đóng BHXH</td></tr>
+  </table></div>
+
+  <h2>Lộ trình nghề</h2>
+  <ol class="steps">
+    <li><div><b>C&amp;B Executive / Payroll Officer</b> · 0–2 năm. Kiểm tra chấm công, tính lương theo mẫu có sẵn, làm thủ tục BHXH, trả lời câu hỏi của nhân viên.</div></li>
+    <li><div><b>C&amp;B Specialist / Senior</b> · 2–5 năm. Chạy payroll nhiều đơn vị, phân tích biến động chi phí, viết quy chế lương thưởng, tham gia khảo sát lương.</div></li>
+    <li><div><b>C&amp;B Manager</b> · 5 năm trở lên. Thiết kế thang bảng lương, ngân sách tăng lương, chính sách phúc lợi.</div></li>
+    <li><div><b>Head of Total Rewards</b>. Chiến lược đãi ngộ cho toàn tổ chức.</div></li>
+  </ol>
+
+  <h2>Kỹ năng và công cụ</h2>
+  <ul>
+    <li><b>Excel:</b> COUNTIF, SUMIFS, INDEX/MATCH, IF lồng nhau, SUMPRODUCT, PivotTable. Bộ bài tập Excel của khóa luyện đủ các hàm này.</li>
+    <li><b>Hiểu luật và biết tra luật:</b> không cần thuộc lòng nhưng phải biết tìm điều khoản nào, văn bản nào còn hiệu lực. Xem <a href="#b1-2">Bài 1.2</a>.</li>
+    <li><b>Cẩn thận:</b> tự kiểm tra trước khi gửi, luôn so với tháng trước.</li>
+    <li><b>Bảo mật:</b> lương là dữ liệu nhạy cảm nhất. Không gửi file lương qua nhóm chat, đặt mật khẩu cho file, chỉ chia sẻ cho người có quyền.</li>
+    <li><b>Giải thích bằng con số:</b> khi nhân viên hỏi vì sao lương giảm, trả lời bằng bảng tính cụ thể.</li>
+  </ul>
+  <p>Phần mềm hay gặp: phần mềm nhân sự tính lương (MISA AMIS, Base, 1Office, SAP SuccessFactors), phần mềm kê khai BHXH điện tử của nhà cung cấp I-VAN, HTKK và cổng thuế điện tử, ứng dụng VssID để nhân viên tra quá trình đóng BHXH.</p>
+
+  <div class="remember"><strong>Ghi nhớ</strong>C&amp;B có hai phần: vận hành (tính lương đúng mỗi tháng) và chính sách (trả bao nhiêu là hợp lý). Người mới bắt đầu từ vận hành, nên Phần 2 đến Phần 5 tập trung vào vận hành, Phần 6 và 7 nói về chính sách.</div>
+</article>
+
+<article data-lesson="b1-2" data-min="8">
+  <div class="tldr"><strong>Tóm tắt</strong>Luật lao động, BHXH và thuế thay đổi gần như mỗi năm. Người làm C&amp;B cần biết văn bản nào đứng trên văn bản nào, tra ở đâu, và kiểm tra văn bản còn hiệu lực hay không trước khi áp dụng.</div>
+  <div class="toc"></div>
+
+  <h2>Thứ bậc văn bản</h2>
+  <p>Một quy định thường đi qua nhiều tầng văn bản. Tầng dưới hướng dẫn chi tiết tầng trên và không được trái với tầng trên.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tầng</th><th>Ví dụ trong C&amp;B</th><th>Dùng để</th></tr>
+    <tr><td>Luật, Bộ luật (Quốc hội)</td><td>Bộ luật Lao động 2019, Luật BHXH 2024, Luật Thuế TNCN 2025</td><td>Nguyên tắc, quyền và nghĩa vụ</td></tr>
+    <tr><td>Nghị quyết của Ủy ban Thường vụ Quốc hội</td><td>NQ 110/2025 về mức giảm trừ gia cảnh</td><td>Điều chỉnh con số được luật giao</td></tr>
+    <tr><td>Nghị định (Chính phủ)</td><td>NĐ 145/2020 hướng dẫn BLLĐ, NĐ 293/2025 lương tối thiểu, NĐ 158/2025 hướng dẫn BHXH</td><td>Hướng dẫn chi tiết, con số cụ thể</td></tr>
+    <tr><td>Thông tư (Bộ)</td><td>Thông tư của Bộ Tài chính hướng dẫn thuế TNCN</td><td>Cách tính, biểu mẫu, hồ sơ</td></tr>
+    <tr><td>Quyết định, công văn (cơ quan BHXH, Thuế)</td><td>Quy trình thu BHXH, công văn trả lời doanh nghiệp</td><td>Thủ tục, cách hiểu trong trường hợp cụ thể</td></tr>
+  </table></div>
+  <p>Khi đọc một bài báo hay bài tư vấn, luôn hỏi: con số này nằm ở văn bản nào, điều mấy.</p>
+  <div data-fig><script type="application/json">{"type": "timeline", "title": "Một quy định đi từ luật xuống thủ tục", "items": [{"k": "Quốc hội", "t": "Luật, Bộ luật", "s": "Nguyên tắc chung", "c": 1}, {"k": "UB Thường vụ QH", "t": "Nghị quyết", "s": "Điều chỉnh con số được giao", "c": 2}, {"k": "Chính phủ", "t": "Nghị định", "s": "Hướng dẫn chi tiết, mức tiền", "c": 3}, {"k": "Bộ", "t": "Thông tư", "s": "Cách tính, biểu mẫu", "c": 4}, {"k": "Cơ quan BHXH, Thuế", "t": "Quyết định, công văn", "s": "Thủ tục cụ thể", "c": 5}], "caption": "Văn bản ở bước sau hướng dẫn văn bản ở bước trước và không được trái với nó. Khi hai văn bản mâu thuẫn, văn bản ở bước trước được áp dụng."}</script></div>
+
+
+  <h2>Tra ở đâu</h2>
+  <ul>
+    <li><b>vbpl.vn:</b> cơ sở dữ liệu văn bản pháp luật quốc gia, có trạng thái hiệu lực.</li>
+    <li><b>congbao.chinhphu.vn:</b> bản chính thức đăng Công báo.</li>
+    <li><b>chinhphu.vn:</b> nghị định mới, thường đăng ngay khi ký.</li>
+    <li><b>baohiemxahoi.gov.vn</b> và <b>gdt.gov.vn:</b> thủ tục, biểu mẫu, hỏi đáp của cơ quan BHXH và cơ quan thuế.</li>
+    <li>Các trang tổng hợp như Thư Viện Pháp Luật, LuatVietnam tiện tra nhanh và có bản hợp nhất, nhưng nên đối chiếu lại với nguồn chính thức.</li>
+  </ul>
+
+  <h2>Năm bước kiểm tra một văn bản</h2>
+  <ol class="steps">
+    <li><div><b>Số hiệu và ngày ban hành:</b> ví dụ NĐ 293/2025/NĐ-CP. Chú ý năm trong số hiệu.</div></li>
+    <li><div><b>Ngày có hiệu lực:</b> có thể khác ngày ban hành. Một số điều có ngày hiệu lực riêng.</div></li>
+    <li><div><b>Tình trạng:</b> còn hiệu lực, hết hiệu lực một phần hay toàn bộ. Văn bản mới thường ghi rõ thay thế văn bản nào.</div></li>
+    <li><div><b>Văn bản sửa đổi:</b> tìm bản hợp nhất (ký hiệu VBHN) để đọc nội dung sau khi đã gộp các lần sửa.</div></li>
+    <li><div><b>Văn bản hướng dẫn:</b> luật mới thường chờ nghị định, thông tư. Khi chưa có hướng dẫn, ghi chú rõ và theo dõi.</div></li>
+  </ol>
+
+  <div class="example"><b>Ví dụ</b>Bạn cần mức lương tối thiểu vùng để tính sàn BHXH tháng 1/2027. Tra ra NĐ 293/2025 (hiệu lực 01/01/2026) và NĐ 399/2026 (hiệu lực 01/01/2027, thay thế NĐ 293). Kỳ lương tháng 1/2027 dùng NĐ 399/2026, kỳ lương tháng 12/2026 vẫn dùng NĐ 293/2025.</div>
+
+  <h2>Theo dõi thay đổi</h2>
+  <ul>
+    <li>Lập một bảng "thông số luật" có cột giá trị, văn bản, ngày hiệu lực. Bộ bài tập Excel của khóa đặt các thông số này trong Bảng tra cứu của từng bài, ghi kèm căn cứ.</li>
+    <li>Mỗi đầu tháng, kiểm tra văn bản mới về lao động, BHXH, thuế.</li>
+    <li>Tháng 6 và tháng 12 là hai thời điểm hay có thay đổi: lương cơ sở thường điều chỉnh từ 01/7, lương tối thiểu vùng từ 01/01.</li>
+  </ul>
+  <div class="remember"><strong>Ghi nhớ</strong>Luật → nghị định → thông tư → công văn. Luôn kiểm tra ngày hiệu lực và tình trạng hiệu lực. Áp dụng theo kỳ lương, không theo ngày bạn tính lương.</div>
+</article>
+
+<article data-lesson="b1-3" data-min="10">
+  <div class="tldr"><strong>Tóm tắt</strong>Phần lớn câu hỏi người lao động gửi cho C&amp;B là một tình huống luật. Bài này đưa ra cách giải trong 4 bước: xác định câu hỏi, tìm quy định, áp vào sự việc, kết luận và ghi lại. Kèm 3 tình huống mẫu.</div>
+  <div class="toc"></div>
+
+  <h2>Bốn bước</h2>
+  <ol class="steps">
+    <li><div><b>Xác định câu hỏi:</b> tách sự việc ra khỏi cảm xúc. Câu hỏi pháp lý thật sự là gì? Ai, loại hợp đồng gì, thời điểm nào?</div></li>
+    <li><div><b>Tìm quy định:</b> văn bản nào, điều khoản nào. Kiểm tra hiệu lực theo <a href="#b1-2">Bài 1.2</a>. Xem thêm quy chế, nội quy, hợp đồng của công ty.</div></li>
+    <li><div><b>Áp vào sự việc:</b> đối chiếu từng điều kiện của quy định với sự việc. Thiếu điều kiện nào thì ghi rõ.</div></li>
+    <li><div><b>Kết luận và ghi lại:</b> trả lời ngắn gọn, nêu căn cứ, con số cụ thể, rủi ro nếu làm khác. Lưu lại để dùng cho lần sau.</div></li>
+  </ol>
+
+  <h2>Tình huống 1 · Thử việc có đóng BHXH không</h2>
+  <div class="case"><b>Sự việc</b>Bạn A ký hợp đồng thử việc riêng 2 tháng, sau đó ký hợp đồng 1 năm. Kế toán hỏi có phải đóng BHXH cho 2 tháng thử việc không.</div>
+  <ul>
+    <li><b>Câu hỏi:</b> người thử việc theo hợp đồng thử việc riêng có thuộc diện BHXH bắt buộc không?</li>
+    <li><b>Quy định:</b> Luật BHXH 2024 quy định đối tượng là người làm việc theo hợp đồng lao động từ đủ 1 tháng. Bộ luật Lao động cho phép thỏa thuận thử việc bằng hợp đồng thử việc riêng hoặc ghi trong hợp đồng lao động.</li>
+    <li><b>Áp dụng:</b> hợp đồng thử việc riêng không phải hợp đồng lao động.</li>
+    <li><b>Kết luận:</b> 2 tháng thử việc theo hợp đồng riêng không phải đóng BHXH bắt buộc. Nếu thử việc được ghi ngay trong hợp đồng lao động 1 năm thì phải đóng từ tháng đầu tiên.</li>
+  </ul>
+
+  <h2>Tình huống 2 · Tiền phép năm khi nghỉ việc</h2>
+  <div class="case"><b>Sự việc</b>Chị B nghỉ việc ngày 30/9, đã làm 3 năm, năm nay mới nghỉ 4 ngày phép. Chị hỏi có được trả tiền phép chưa nghỉ không và bao nhiêu.</div>
+  <ul>
+    <li><b>Quy định:</b> Điều 113 BLLĐ 2019 và NĐ 145/2020: người thôi việc chưa nghỉ hết phép thì được thanh toán tiền lương những ngày chưa nghỉ. Làm chưa đủ 12 tháng trong năm thì phép tính theo tỷ lệ.</li>
+    <li><b>Áp dụng:</b> 9 tháng làm việc năm nay → phép = 12 × 9 ÷ 12 = 9 ngày. Còn 9 − 4 = 5 ngày. Lương tháng trước 13 triệu, công chuẩn 26 → 500.000đ/ngày.</li>
+    <li><b>Kết luận:</b> trả 5 × 500.000 = <b>2.500.000đ</b> cùng kỳ thanh toán nghỉ việc, trong 14 ngày làm việc.</li>
+  </ul>
+
+  <h2>Tình huống 3 · Đóng BHXH trên lương thấp</h2>
+  <div class="case"><b>Sự việc</b>Trưởng phòng đề xuất ghi lương hợp đồng 5,5 triệu, phần còn lại 20 triệu chi dưới dạng "hỗ trợ" hằng tháng để giảm tiền BHXH.</div>
+  <ul>
+    <li><b>Quy định:</b> Luật BHXH 2024: lương đóng gồm mức lương, phụ cấp và các khoản bổ sung có mức tiền cụ thể, trả thường xuyên cùng kỳ lương.</li>
+    <li><b>Áp dụng:</b> khoản "hỗ trợ" 20 triệu trả cố định mỗi tháng là khoản bổ sung trả thường xuyên.</li>
+    <li><b>Kết luận:</b> phải tính khoản này vào lương đóng BHXH. Cách làm đề xuất có rủi ro bị truy thu, phạt chậm đóng, và thiệt cho người lao động khi hưởng chế độ.</li>
+  </ul>
+
+  <h2>Mẫu ghi chép tình huống</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Mục</th><th>Nội dung cần ghi</th></tr>
+    <tr><td>Ngày, người hỏi</td><td>Ai hỏi, bộ phận nào</td></tr>
+    <tr><td>Sự việc</td><td>Tóm tắt khách quan, có số liệu</td></tr>
+    <tr><td>Căn cứ</td><td>Văn bản, điều khoản, quy chế công ty</td></tr>
+    <tr><td>Kết luận</td><td>Câu trả lời và con số</td></tr>
+    <tr><td>Rủi ro, ghi chú</td><td>Điểm chưa rõ, cần hỏi thêm cơ quan BHXH hoặc thuế</td></tr>
+  </table></div>
+  <div class="remember"><strong>Ghi nhớ</strong>Câu hỏi → quy định → áp dụng → kết luận. Luôn nêu căn cứ và con số. Lưu lại tình huống để cả nhóm dùng chung.</div>
+</article>
+
+<article data-lesson="b1-kt" data-min="5">
+  <p class="lead">5 câu về vai trò C&amp;B, tra cứu luật và cách giải tình huống.</p>
+  <div data-quiz><script type="application/json">[
+    {"q":"Bộ phận Payroll trong C&B chủ yếu làm việc gì?","o":["Thiết kế thang bảng lương","Vận hành tính và trả lương hằng tháng","Tuyển dụng nhân sự","Khảo sát thị trường"],"a":1,"why":"Payroll là phần vận hành; thiết kế chính sách là phần Compensation."},
+    {"q":"Văn bản nào hướng dẫn chi tiết Bộ luật Lao động 2019 về tiền lương, phép năm?","o":["NĐ 145/2020/NĐ-CP","NĐ 293/2025/NĐ-CP","Luật BHXH 2024","NQ 110/2025"],"a":0,"why":"NĐ 145/2020 hướng dẫn BLLĐ về điều kiện lao động và quan hệ lao động; NĐ 293/2025 chỉ quy định lương tối thiểu."},
+    {"q":"Tính lương kỳ tháng 12/2026 thì dùng mức lương tối thiểu vùng nào?","o":["NĐ 399/2026 vì đã ban hành","NĐ 293/2025 vì NĐ 399/2026 hiệu lực từ 01/01/2027","Tùy công ty chọn","Mức trung bình hai nghị định"],"a":1,"why":"Áp dụng theo kỳ lương và ngày hiệu lực, không theo ngày ban hành."},
+    {"q":"Ký hiệu VBHN trên một văn bản có nghĩa là gì?","o":["Văn bản hết hiệu lực","Văn bản hợp nhất các lần sửa đổi","Văn bản hướng dẫn nội bộ","Văn bản dự thảo"],"a":1,"why":"Văn bản hợp nhất gộp nội dung gốc và các lần sửa đổi để dễ đọc."},
+    {"q":"Bước đầu tiên khi giải một tình huống luật là gì?","o":["Tra Google","Xác định câu hỏi pháp lý từ sự việc","Trả lời theo kinh nghiệm","Hỏi cơ quan BHXH"],"a":1,"why":"Phải biết đang hỏi gì thì mới tìm đúng quy định."}
+  ]</script></div>
+</article>

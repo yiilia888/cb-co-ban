@@ -1,0 +1,298 @@
+<!-- Phần 6 · Hệ thống lương -->
+
+<article data-lesson="b6-1" data-min="12">
+  <div><span class="law">BLLĐ 2019 Điều 93</span></div>
+  <div class="tldr"><strong>Tóm tắt</strong>Thang bảng lương chia các vị trí thành grade, mỗi grade có khoảng lương min – midpoint – max. Compa-ratio và range penetration cho biết một người đang đứng ở đâu trong khoảng lương của mình.</div>
+  <div class="toc"></div>
+  <h2>Các bước xây dựng</h2>
+  <ol class="steps">
+    <li><div><b>Phân tích công việc:</b> viết bản mô tả công việc cho từng vị trí.</div></li>
+    <li><div><b>Đánh giá giá trị công việc:</b> chấm điểm từng vị trí (<a href="#b6-3">Bài 6.3</a>).</div></li>
+    <li><div><b>Xếp grade:</b> gom các vị trí có điểm gần nhau vào cùng một grade.</div></li>
+    <li><div><b>Khảo sát thị trường:</b> mua hoặc tham gia khảo sát lương của các công ty tư vấn, hoặc tổng hợp từ tin tuyển dụng, để biết mức trả cho vị trí tương đương.</div></li>
+    <li><div><b>Chọn chính sách trả lương:</b> trả bằng trung vị thị trường (P50), cao hơn (P75) cho vị trí khó tuyển, hay thấp hơn kèm phúc lợi tốt.</div></li>
+    <li><div><b>Đặt khoảng lương:</b> midpoint theo chính sách ở bước 5, rồi tính min và max theo độ rộng.</div></li>
+    <li><div><b>Xếp nhân viên vào thang:</b> so lương hiện tại với khoảng mới, lên phương án cho người dưới min và trên max.</div></li>
+    <li><div><b>Công bố:</b> tham khảo ý kiến tổ chức đại diện người lao động, công bố công khai trước khi áp dụng.</div></li>
+  </ol>
+  <h2>Các chỉ số của khoảng lương</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Chỉ số</th><th>Công thức</th><th>Thường gặp</th></tr>
+    <tr><td>Độ rộng khoảng (range spread)</td><td>(Max − Min) ÷ Min</td><td>30–50% nhân viên; 50–70% quản lý</td></tr>
+    <tr><td>Chênh lệch midpoint</td><td>Midpoint grade sau ÷ Midpoint grade trước − 1</td><td>10–30%</td></tr>
+    <tr><td>Độ chồng lấn</td><td>Phần khoảng lương grade dưới nằm trong grade trên</td><td>Có chồng lấn để người giỏi ở grade dưới không bị chặn trần quá sớm</td></tr>
+  </table></div>
+  <p>Khi biết midpoint M và độ rộng s: Min = 2M ÷ (2 + s), Max = Min × (1 + s).</p>
+  <div class="example"><b>Ví dụ</b>Midpoint 17,5 triệu, độ rộng 50%: Min = 35 ÷ 2,5 = 14 triệu; Max = 14 × 1,5 = 21 triệu.</div>
+  <h2>Thang lương mẫu</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Grade</th><th>Vị trí ví dụ</th><th class="r">Min</th><th class="r">Midpoint</th><th class="r">Max</th></tr>
+    <tr><td>G1</td><td>Lễ tân, nhân viên kho</td><td class="r">6.500.000</td><td class="r">8.000.000</td><td class="r">9.500.000</td></tr>
+    <tr><td>G2</td><td>Nhân viên kinh doanh, kỹ thuật viên</td><td class="r">9.000.000</td><td class="r">11.000.000</td><td class="r">13.000.000</td></tr>
+    <tr><td>G3</td><td>Chuyên viên, kế toán</td><td class="r">14.000.000</td><td class="r">17.500.000</td><td class="r">21.000.000</td></tr>
+    <tr><td>G4</td><td>Chuyên viên chính</td><td class="r">18.000.000</td><td class="r">22.500.000</td><td class="r">27.000.000</td></tr>
+    <tr><td>G5</td><td>Trưởng nhóm, kỹ sư chính</td><td class="r">24.000.000</td><td class="r">30.000.000</td><td class="r">36.000.000</td></tr>
+    <tr><td>G6</td><td>Trưởng phòng</td><td class="r">32.000.000</td><td class="r">40.000.000</td><td class="r">48.000.000</td></tr>
+  </table></div>
+  <p class="meta">Số liệu minh họa, không phải mức thị trường.</p>
+  <h2>Compa-ratio và range penetration</h2>
+  <div class="formula">Compa-ratio = Lương hiện tại ÷ Midpoint</div>
+  <div class="formula">Range penetration = (Lương hiện tại − Min) ÷ (Max − Min)</div>
+  <div data-fig><script type="application/json">{"type": "range", "title": "Khoảng lương grade G3 và vị trí của 3 người", "from": 12500000, "to": 22000000, "bands": [{"a": 14000000, "b": 15750000, "c": 4}, {"a": 15750000, "b": 19250000, "c": 1}, {"a": 19250000, "b": 21000000, "c": 2}], "ticks": [{"t": "Min", "v": 14000000}, {"t": "Midpoint", "v": 17500000}, {"t": "Max", "v": 21000000}], "marks": [{"t": "Chị Dung, dưới min", "v": 13500000, "c": 5}, {"t": "Anh An, compa 0,90", "v": 15750000, "c": 4}, {"t": "Chị Hằng, compa 1,10", "v": 19250000, "c": 2}], "caption": "Vùng cam: compa dưới 0,9, đang trả thấp. Vùng xanh lá: 0,9 đến 1,1, hợp lý. Vùng xanh dương: trên 1,1, trả cao. Chị Dung nằm ngoài khoảng và cần được đưa lên ít nhất bằng Min."}</script></div>
+
+  <div class="table-wrap"><table>
+    <tr><th>Compa-ratio</th><th>Ý nghĩa</th></tr>
+    <tr><td>Dưới 0,9</td><td>Trả thấp so với vị trí, thường là người mới hoặc cần điều chỉnh</td></tr>
+    <tr><td>0,9 – 1,1</td><td>Hợp lý, đã thạo việc</td></tr>
+    <tr><td>Trên 1,1</td><td>Trả cao, người rất giỏi hoặc lâu năm; tăng lương chậm lại</td></tr>
+  </table></div>
+  <div class="example"><b>Ví dụ</b>Kế toán G3 lương 15.750.000đ: compa = 15,75 ÷ 17,5 = <b>0,90</b>; penetration = (15,75 − 14) ÷ 7 = <b>25%</b>. Chuyên viên nhân sự G3 lương 13.500.000đ: compa 0,77 và đang dưới min, cần đưa lên ít nhất 14 triệu.</div>
+  <h2>Xử lý người ngoài khoảng</h2>
+  <ul>
+    <li><b>Dưới min:</b> điều chỉnh lên min ngay hoặc theo lộ trình 1–2 kỳ, ưu tiên người đạt yêu cầu.</li>
+    <li><b>Trên max:</b> giữ nguyên lương (red circle), không tăng lương cơ bản, có thể thưởng một lần thay cho tăng lương.</li>
+  </ul>
+  <div data-file="06-thang-luong-tang-luong.xlsx"></div>
+  <div class="remember"><strong>Ghi nhớ</strong>Grade → khoảng lương min–mid–max. Compa = lương ÷ midpoint; 0,9–1,1 là hợp lý. Dưới min thì đưa lên, trên max thì giữ.</div>
+</article>
+
+<article data-lesson="b6-2" data-min="8">
+  <div class="tldr"><strong>Tóm tắt</strong>Lương 3P trả theo 3 yếu tố: vị trí (Position), năng lực cá nhân (Person) và kết quả (Performance). Mỗi P cần một công cụ riêng: đánh giá giá trị công việc, khung năng lực và KPI.</div>
+  <div class="toc"></div>
+  <h2>Ba yếu tố</h2>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>P1 · Position</th><th>P2 · Person</th><th>P3 · Performance</th></tr>
+    <tr><td>Trả cho</td><td>Giá trị của vị trí</td><td>Năng lực, kinh nghiệm của người giữ vị trí</td><td>Kết quả đạt được trong kỳ</td></tr>
+    <tr><td>Công cụ</td><td>Đánh giá giá trị công việc, grade (<a href="#b6-3">6.3</a>)</td><td>Khung năng lực (<a href="#b6-4">6.4</a>)</td><td>KPI (<a href="#b6-5">6.5</a>)</td></tr>
+    <tr><td>Thể hiện trong lương</td><td>Grade và khoảng lương</td><td>Bậc trong grade</td><td>Thưởng hiệu suất, lương biến đổi</td></tr>
+    <tr><td>Thay đổi khi</td><td>Thăng chức, đổi vị trí</td><td>Đánh giá năng lực hằng năm</td><td>Mỗi tháng, quý hoặc năm</td></tr>
+  </table></div>
+  <h2>Ví dụ cấu trúc</h2>
+  <p>Grade G3 khoảng 14–21 triệu chia 5 bậc theo năng lực:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Bậc</th><th>Mức năng lực</th><th class="r">Lương cố định (P1 + P2)</th></tr>
+    <tr><td>1</td><td>Đang học việc</td><td class="r">14.000.000</td></tr>
+    <tr><td>2</td><td>Làm được với hướng dẫn</td><td class="r">15.750.000</td></tr>
+    <tr><td>3</td><td>Thành thạo, độc lập</td><td class="r">17.500.000</td></tr>
+    <tr><td>4</td><td>Giỏi, hướng dẫn người khác</td><td class="r">19.250.000</td></tr>
+    <tr><td>5</td><td>Chuyên gia</td><td class="r">21.000.000</td></tr>
+  </table></div>
+  <p>Cộng thêm P3: thưởng KPI theo quý, mục tiêu bằng 1 tháng lương mỗi năm, hệ số 0 đến 1,3 tùy xếp loại.</p>
+  <div data-fig><script type="application/json">{"type": "stack", "title": "Thu nhập năm của chuyên viên G3 bậc 4 chia theo 3P", "rows": [{"label": "Tổng thu nhập năm", "segs": [{"t": "P1 · Mức sàn của vị trí (Min × 12)", "short": "P1 · 168 tr", "v": 168000000, "c": 1}, {"t": "P2 · Phần năng lực (bậc 4 cao hơn Min)", "short": "P2 · 63 tr", "v": 63000000, "c": 2}, {"t": "P3 · Thưởng KPI 1 tháng, hệ số 1,0", "v": 19250000, "c": 4}]}], "caption": "Vị trí quyết định phần lớn thu nhập. Năng lực đẩy người đó lên cao trong khoảng lương. Kết quả công việc cộng thêm phần thưởng."}</script></div>
+
+  <h2>Ưu điểm và khó khăn</h2>
+  <ul>
+    <li><b>Ưu điểm:</b> giải thích được vì sao hai người cùng vị trí có lương khác nhau; khuyến khích nâng năng lực và làm tốt.</li>
+    <li><b>Khó khăn:</b> cần đủ 3 công cụ; đánh giá năng lực dễ cảm tính; quản lý phải được đào tạo để đánh giá công bằng.</li>
+  </ul>
+  <h2>Các bước triển khai</h2>
+  <ol class="steps">
+    <li><div>Chuẩn hóa bản mô tả công việc.</div></li>
+    <li><div>Đánh giá giá trị công việc, xếp grade (P1).</div></li>
+    <li><div>Xây khung năng lực, chia bậc trong grade (P2).</div></li>
+    <li><div>Xây KPI và quy chế thưởng (P3).</div></li>
+    <li><div>Chạy thử trên dữ liệu thật, tính chi phí chênh lệch.</div></li>
+    <li><div>Viết quy chế lương, truyền thông cho quản lý và nhân viên, áp dụng.</div></li>
+  </ol>
+  <div class="remember"><strong>Ghi nhớ</strong>P1 vị trí → grade. P2 năng lực → bậc trong grade. P3 kết quả → thưởng. Thiếu một công cụ thì 3P chỉ còn trên giấy.</div>
+</article>
+
+<article data-lesson="b6-3" data-min="10">
+  <div class="tldr"><strong>Tóm tắt</strong>Đánh giá giá trị công việc so sánh các vị trí với nhau, không so sánh người. Phương pháp phổ biến nhất là chấm điểm theo yếu tố: chọn yếu tố, đặt trọng số, mô tả cấp độ, chấm điểm, rồi quy đổi điểm thành grade.</div>
+  <div class="toc"></div>
+  <h2>Bốn phương pháp</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Phương pháp</th><th>Cách làm</th><th>Phù hợp</th></tr>
+    <tr><td>Xếp hạng</td><td>Xếp các vị trí từ cao xuống thấp</td><td>Công ty rất nhỏ</td></tr>
+    <tr><td>Phân loại</td><td>Mô tả từng nhóm rồi đặt vị trí vào nhóm</td><td>Khu vực công, tổ chức có ngạch bậc</td></tr>
+    <tr><td>So sánh yếu tố</td><td>So từng yếu tố với các vị trí chuẩn có lương thị trường</td><td>Ít dùng vì phức tạp</td></tr>
+    <tr><td><b>Chấm điểm yếu tố</b></td><td>Chấm điểm từng yếu tố theo thang có sẵn</td><td>Phổ biến nhất ở doanh nghiệp</td></tr>
+  </table></div>
+  <p>Các công ty tư vấn có hệ thống riêng dựa trên chấm điểm yếu tố, ví dụ phương pháp Hay hay Mercer IPE.</p>
+  <h2>Chấm điểm yếu tố từng bước</h2>
+  <ol class="steps">
+    <li><div><b>Chọn yếu tố</b> phản ánh giá trị công việc, ví dụ 4 yếu tố bên dưới.</div></li>
+    <li><div><b>Đặt trọng số</b> cho từng yếu tố, tổng 100%.</div></li>
+    <li><div><b>Mô tả 5 cấp độ</b> cho mỗi yếu tố, từ thấp đến cao.</div></li>
+    <li><div><b>Chấm</b> từng vị trí theo bản mô tả công việc, nên do hội đồng gồm C&amp;B và quản lý.</div></li>
+    <li><div><b>Quy đổi</b> tổng điểm sang grade theo dải điểm.</div></li>
+  </ol>
+  <h2>Ví dụ bảng chấm</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Yếu tố</th><th class="r">Trọng số</th><th>Cấp 1</th><th>Cấp 5</th></tr>
+    <tr><td>Kiến thức, kỹ năng</td><td class="r">30%</td><td>Phổ thông, làm theo hướng dẫn</td><td>Chuyên gia, hiểu sâu nhiều lĩnh vực</td></tr>
+    <tr><td>Giải quyết vấn đề</td><td class="r">25%</td><td>Việc lặp lại, có quy trình sẵn</td><td>Vấn đề mới, chưa có tiền lệ</td></tr>
+    <tr><td>Trách nhiệm, ảnh hưởng</td><td class="r">30%</td><td>Ảnh hưởng tới công việc của bản thân</td><td>Ảnh hưởng tới kết quả toàn công ty</td></tr>
+    <tr><td>Điều kiện làm việc</td><td class="r">15%</td><td>Văn phòng, ít áp lực</td><td>Nặng nhọc, rủi ro cao</td></tr>
+  </table></div>
+  <p>Điểm mỗi yếu tố = cấp độ × 100 × trọng số. Tối đa 500 điểm.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Vị trí</th><th class="r">Kiến thức</th><th class="r">Giải quyết VĐ</th><th class="r">Trách nhiệm</th><th class="r">Điều kiện</th><th class="r">Tổng</th><th>Grade</th></tr>
+    <tr><td>Lễ tân</td><td class="r">1 → 30</td><td class="r">1 → 25</td><td class="r">1 → 30</td><td class="r">1 → 15</td><td class="r">100</td><td>G1</td></tr>
+    <tr><td>Kế toán</td><td class="r">3 → 90</td><td class="r">2 → 50</td><td class="r">2 → 60</td><td class="r">1 → 15</td><td class="r">215</td><td>G3</td></tr>
+    <tr><td>Trưởng phòng</td><td class="r">4 → 120</td><td class="r">4 → 100</td><td class="r">4 → 120</td><td class="r">1 → 15</td><td class="r">355</td><td>G6</td></tr>
+  </table></div>
+  <p>Dải điểm ví dụ: G1 dưới 140; G2 140–189; G3 190–239; G4 240–289; G5 290–339; G6 từ 340.</p>
+  <h2>Lưu ý</h2>
+  <ul>
+    <li>Chấm vị trí, không chấm người đang ngồi ở vị trí đó.</li>
+    <li>Dựa trên bản mô tả công việc đã cập nhật.</li>
+    <li>Chấm theo hội đồng, so chéo giữa các phòng ban để giảm cảm tính.</li>
+    <li>Kiểm tra kết quả bằng cảm nhận thực tế: vị trí nào bị xếp lạ thì xem lại mô tả.</li>
+  </ul>
+  <div class="remember"><strong>Ghi nhớ</strong>Chọn yếu tố → trọng số → cấp độ → chấm → quy đổi grade. Chấm vị trí, không chấm người.</div>
+</article>
+
+<article data-lesson="b6-4" data-min="9">
+  <div class="tldr"><strong>Tóm tắt</strong>Khung năng lực liệt kê các năng lực cần có và mô tả hành vi ở từng cấp độ. Trong lương 3P, kết quả đánh giá năng lực quyết định bậc lương trong grade (P2).</div>
+  <div class="toc"></div>
+  <h2>Ba nhóm năng lực</h2>
+  <ul>
+    <li><b>Cốt lõi:</b> mọi nhân viên đều cần, gắn với giá trị công ty. Ví dụ: hướng khách hàng, trung thực, làm việc nhóm.</li>
+    <li><b>Chuyên môn:</b> theo từng nghề. Ví dụ với C&amp;B: hiểu luật lao động, tính lương, phân tích dữ liệu.</li>
+    <li><b>Quản lý:</b> cho người quản lý. Ví dụ: lập kế hoạch, phát triển nhân viên, ra quyết định.</li>
+  </ul>
+  <h2>Mô tả theo cấp độ</h2>
+  <p>Mỗi năng lực có 5 cấp, mô tả bằng hành vi quan sát được.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Cấp</th><th>Năng lực "Tính lương và BHXH"</th></tr>
+    <tr><td>1 · Cơ bản</td><td>Nhập liệu chấm công theo hướng dẫn, biết các khoản trên phiếu lương</td></tr>
+    <tr><td>2 · Áp dụng</td><td>Tính lương, BHXH, thuế cho trường hợp thông thường, ít sai sót</td></tr>
+    <tr><td>3 · Thành thạo</td><td>Xử lý độc lập các trường hợp đặc biệt: nghỉ việc, thai sản, áp trần, truy thu</td></tr>
+    <tr><td>4 · Nâng cao</td><td>Xây file và quy trình payroll, hướng dẫn người khác, phát hiện rủi ro</td></tr>
+    <tr><td>5 · Chuyên gia</td><td>Thiết kế chính sách, tư vấn ban giám đốc, cập nhật luật cho cả tổ chức</td></tr>
+  </table></div>
+  <h2>Yêu cầu theo vị trí</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Năng lực</th><th class="r">C&amp;B Executive</th><th class="r">C&amp;B Specialist</th><th class="r">C&amp;B Manager</th></tr>
+    <tr><td>Tính lương và BHXH</td><td class="r">2</td><td class="r">3</td><td class="r">4</td></tr>
+    <tr><td>Hiểu luật lao động</td><td class="r">2</td><td class="r">3</td><td class="r">4</td></tr>
+    <tr><td>Phân tích dữ liệu</td><td class="r">2</td><td class="r">3</td><td class="r">4</td></tr>
+    <tr><td>Thiết kế chính sách</td><td class="r">1</td><td class="r">2</td><td class="r">4</td></tr>
+  </table></div>
+  <h2>Gắn với bậc lương</h2>
+  <div class="formula">Mức đáp ứng = Tổng cấp độ đạt ÷ Tổng cấp độ yêu cầu</div>
+  <div class="table-wrap"><table>
+    <tr><th>Mức đáp ứng</th><th>Bậc trong grade</th></tr>
+    <tr><td>Dưới 70%</td><td>Bậc 1</td></tr>
+    <tr><td>70% – 85%</td><td>Bậc 2</td></tr>
+    <tr><td>85% – 100%</td><td>Bậc 3</td></tr>
+    <tr><td>100% – 115%</td><td>Bậc 4</td></tr>
+    <tr><td>Trên 115%</td><td>Bậc 5</td></tr>
+  </table></div>
+  <div class="example"><b>Ví dụ</b>C&amp;B Specialist yêu cầu 3 + 3 + 3 + 2 = 11. Chị Hằng được đánh giá 3 + 4 + 3 + 2 = 12. Mức đáp ứng = 12 ÷ 11 = 109% → bậc 4 trong grade G3, lương 19.250.000đ.</div>
+  <h2>Lưu ý khi triển khai</h2>
+  <ul>
+    <li>Bắt đầu với ít năng lực (5–8 cho mỗi vị trí), mô tả rõ hành vi.</li>
+    <li>Đào tạo quản lý cách đánh giá, có bằng chứng cụ thể cho mỗi cấp chấm.</li>
+    <li>Kết hợp tự đánh giá và quản lý đánh giá, có buổi trao đổi.</li>
+    <li>Dùng khung năng lực cho cả tuyển dụng và đào tạo, không chỉ cho lương.</li>
+  </ul>
+  <div class="remember"><strong>Ghi nhớ</strong>Năng lực cốt lõi, chuyên môn, quản lý; 5 cấp mô tả bằng hành vi. Mức đáp ứng quyết định bậc lương trong grade.</div>
+</article>
+
+<article data-lesson="b6-5" data-min="10">
+  <div class="tldr"><strong>Tóm tắt</strong>KPI đo kết quả công việc bằng con số. Mỗi KPI có trọng số, chỉ tiêu và chiều đo. Tổng điểm có trọng số quyết định xếp loại và hệ số thưởng (P3).</div>
+  <div class="toc"></div>
+  <h2>Một KPI tốt</h2>
+  <ul>
+    <li>Theo tiêu chí <b>SMART</b>: cụ thể, đo được, khả thi, liên quan mục tiêu, có thời hạn.</li>
+    <li>Mỗi người 4–7 KPI, tổng trọng số 100%.</li>
+    <li>Cân bằng nhiều mặt (theo Balanced Scorecard): tài chính, khách hàng, quy trình nội bộ, học hỏi và phát triển.</li>
+    <li>Xác định rõ chiều đo: càng cao càng tốt (doanh thu) hay càng thấp càng tốt (tỷ lệ lỗi, số ngày trễ).</li>
+  </ul>
+  <h2>Cách chấm</h2>
+  <div class="formula">Chiều tăng: % hoàn thành = Thực hiện ÷ Chỉ tiêu</div>
+  <div class="formula">Chiều giảm: % hoàn thành = Chỉ tiêu ÷ Thực hiện</div>
+  <div class="formula">Điểm = MIN(% hoàn thành; 120%) × Trọng số; Tổng điểm = cộng các KPI</div>
+  <h2>Ví dụ phiếu KPI</h2>
+  <div class="table-wrap"><table>
+    <tr><th>KPI trưởng nhóm kinh doanh</th><th class="r">Trọng số</th><th class="r">Chỉ tiêu</th><th class="r">Thực hiện</th><th class="r">% HT</th><th class="r">Điểm</th></tr>
+    <tr><td>Doanh thu (triệu)</td><td class="r">40%</td><td class="r">6.000</td><td class="r">6.600</td><td class="r">110%</td><td class="r">44,0%</td></tr>
+    <tr><td>Khách hàng mới</td><td class="r">20%</td><td class="r">40</td><td class="r">34</td><td class="r">85%</td><td class="r">17,0%</td></tr>
+    <tr><td>Tỷ lệ công nợ quá hạn (giảm)</td><td class="r">15%</td><td class="r">5%</td><td class="r">4%</td><td class="r">120% (trần)</td><td class="r">18,0%</td></tr>
+    <tr><td>Điểm hài lòng khách hàng</td><td class="r">15%</td><td class="r">4,5</td><td class="r">4,6</td><td class="r">102%</td><td class="r">15,3%</td></tr>
+    <tr><td>Số ngày nộp báo cáo trễ (giảm)</td><td class="r">10%</td><td class="r">2</td><td class="r">4</td><td class="r">50%</td><td class="r">5,0%</td></tr>
+    <tr><th colspan="5">Tổng điểm</th><th class="r">99,3%</th></tr>
+  </table></div>
+  <div data-fig><script type="application/json">{"type": "vbars", "unit": "%", "max": 130, "title": "Tỷ lệ hoàn thành từng KPI", "items": [{"t": "Doanh thu", "v": 110, "c": 1}, {"t": "Khách mới", "v": 85, "c": 4}, {"t": "Công nợ", "v": 120, "c": 1}, {"t": "Hài lòng", "v": 102.2, "c": 1}, {"t": "Báo cáo trễ", "v": 50, "c": 5}], "refs": [{"v": 100, "t": "Chỉ tiêu 100%"}, {"v": 120, "t": "Trần 120%"}], "caption": "Công nợ thực tế vượt 125% nhưng chỉ được tính 120% vì có trần. KPI báo cáo trễ chỉ đạt 50% kéo tổng điểm xuống còn 99,3%."}</script></div>
+
+  <h2>Từ điểm KPI ra tiền thưởng</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Tổng điểm</th><th>Xếp loại</th><th class="r">Hệ số thưởng</th></tr>
+    <tr><td>Dưới 80%</td><td>Chưa đạt</td><td class="r">0</td></tr>
+    <tr><td>80% – dưới 95%</td><td>Đạt</td><td class="r">0,8</td></tr>
+    <tr><td>95% – dưới 110%</td><td>Tốt</td><td class="r">1,0</td></tr>
+    <tr><td>Từ 110%</td><td>Xuất sắc</td><td class="r">1,3</td></tr>
+  </table></div>
+  <div class="formula">Thưởng = Lương tháng × Số tháng thưởng mục tiêu × Hệ số</div>
+  <div class="example"><b>Ví dụ</b>Trưởng nhóm đạt 99,3% → Tốt, hệ số 1,0. Lương 30 triệu, mục tiêu 1 tháng lương → thưởng <b>30.000.000đ</b>.</div>
+  <p>Thưởng KPI không đóng BHXH nhưng chịu thuế TNCN ở tháng chi trả.</p>
+  <div data-file="07-kpi-thuong.xlsx"></div>
+  <div class="remember"><strong>Ghi nhớ</strong>KPI có trọng số, chỉ tiêu, chiều đo và trần 120%. Tổng điểm → xếp loại → hệ số thưởng.</div>
+</article>
+
+<article data-lesson="b6-6" data-min="11">
+  <div class="tldr"><strong>Tóm tắt</strong>Quy chế lương là văn bản ghi lại toàn bộ cách công ty trả lương, thưởng và tăng lương. Mỗi năm C&amp;B dùng ma trận tăng lương để chia ngân sách tăng lương theo kết quả đánh giá và compa-ratio.</div>
+  <div class="toc"></div>
+  <h2>Cấu trúc một quy chế lương</h2>
+  <ol>
+    <li>Phạm vi, đối tượng áp dụng.</li>
+    <li>Nguyên tắc trả lương (3P, mức thị trường mong muốn, bảo mật).</li>
+    <li>Cơ cấu thu nhập: lương, phụ cấp, các khoản bổ sung, thưởng.</li>
+    <li>Thang bảng lương và cách xếp lương khi tuyển mới.</li>
+    <li>Ngày công chuẩn, cách tính lương theo công, làm thêm giờ, làm đêm.</li>
+    <li>Nâng lương: điều kiện, thời điểm, mức.</li>
+    <li>Thưởng: loại thưởng, điều kiện, cách tính.</li>
+    <li>Hình thức, kỳ hạn trả lương; khấu trừ.</li>
+    <li>Trách nhiệm của các bộ phận, điều khoản thi hành.</li>
+  </ol>
+  <p>Quy chế phải tham khảo ý kiến tổ chức đại diện người lao động (nếu có) và công bố công khai.</p>
+  <h2>Quy trình xét tăng lương hằng năm</h2>
+  <ol class="steps">
+    <li><div>Xác định ngân sách tăng lương, ví dụ 7% quỹ lương, dựa trên khảo sát thị trường và kết quả kinh doanh.</div></li>
+    <li><div>Thu kết quả đánh giá hiệu suất của từng người.</div></li>
+    <li><div>Tính compa-ratio, xếp vào ô trong ma trận tăng lương.</div></li>
+    <li><div>Tính lương mới, giới hạn không vượt max của grade.</div></li>
+    <li><div>Cộng tổng chi phí tăng thêm, so với ngân sách. Vượt thì điều chỉnh ma trận.</div></li>
+    <li><div>Trưởng bộ phận rà soát, ban giám đốc duyệt.</div></li>
+    <li><div>Ra quyết định, ký phụ lục hợp đồng, điều chỉnh mức đóng BHXH, cập nhật bảng lương.</div></li>
+  </ol>
+  <h2>Ma trận tăng lương</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Đánh giá</th><th class="r">Compa &lt; 0,9</th><th class="r">0,9 – 1,1</th><th class="r">&gt; 1,1</th></tr>
+    <tr><td>Xuất sắc</td><td class="r">12%</td><td class="r">9%</td><td class="r">6%</td></tr>
+    <tr><td>Tốt</td><td class="r">8%</td><td class="r">6%</td><td class="r">4%</td></tr>
+    <tr><td>Đạt</td><td class="r">5%</td><td class="r">3%</td><td class="r">1%</td></tr>
+    <tr><td>Chưa đạt</td><td class="r">0%</td><td class="r">0%</td><td class="r">0%</td></tr>
+  </table></div>
+  <h2>Kết quả mẫu cho 12 nhân viên</h2>
+  <div class="table-wrap"><table>
+    <tr><th>Nhân viên</th><th class="r">Compa</th><th>Đánh giá</th><th class="r">% tăng</th><th class="r">Lương mới</th><th>Ghi chú</th></tr>
+    <tr><td>Chuyên viên nhân sự, G3, 13,5 triệu</td><td class="r">0,77</td><td>Đạt</td><td class="r">5%</td><td class="r">14.175.000</td><td>Đưa được lên trên min 14 triệu</td></tr>
+    <tr><td>Nhân viên kinh doanh, G2, 12 triệu</td><td class="r">1,09</td><td>Xuất sắc</td><td class="r">9%</td><td class="r">13.000.000</td><td>Chạm max G2, phần dư nên thưởng một lần</td></tr>
+    <tr><td>Chuyên viên, G4, 18 triệu</td><td class="r">0,80</td><td>Tốt</td><td class="r">8%</td><td class="r">19.440.000</td><td>Dưới midpoint nên được tăng nhiều</td></tr>
+    <tr><td>Trưởng phòng, G6, 45 triệu</td><td class="r">1,13</td><td>Tốt</td><td class="r">4%</td><td class="r">46.800.000</td><td>Trên 1,1 nên tăng chậm</td></tr>
+  </table></div>
+  <p>Tổng quỹ lương 12 người tăng từ 223.950.000đ lên 235.390.000đ, tức <b>5,1%</b>, trong ngân sách 7%.</p>
+  <div data-file="06-thang-luong-tang-luong.xlsx" data-label="Bài 2, 3"></div>
+  <h2>Truyền thông kết quả</h2>
+  <ul>
+    <li>Quản lý trực tiếp trao đổi với từng người, giải thích dựa trên đánh giá và vị trí trong khoảng lương.</li>
+    <li>Không công bố lương cá nhân; công bố nguyên tắc và khoảng lương nếu chính sách công ty cho phép.</li>
+    <li>Ghi nhận phản hồi để điều chỉnh năm sau.</li>
+  </ul>
+  <div class="remember"><strong>Ghi nhớ</strong>Quy chế lương gồm cơ cấu thu nhập, thang lương, cách tính, nâng lương, thưởng. Tăng lương = ngân sách + đánh giá + compa-ratio, không vượt max, không vượt ngân sách.</div>
+</article>
+
+<article data-lesson="b6-kt" data-min="6">
+  <p class="lead">6 câu về thang bảng lương, 3P, đánh giá công việc, năng lực và KPI.</p>
+  <div data-quiz><script type="application/json">[
+    {"q":"Midpoint 22,5 triệu, độ rộng 50%. Min là bao nhiêu?","o":["15 triệu","18 triệu","20 triệu","11,25 triệu"],"a":1,"why":"Min = 2 × 22,5 ÷ 2,5 = 18 triệu; Max = 27 triệu."},
+    {"q":"Lương 26 triệu ở grade có min 18, max 27 triệu. Range penetration là bao nhiêu?","o":["89%","96%","72%","50%"],"a":0,"why":"(26 − 18) ÷ (27 − 18) = 8 ÷ 9 ≈ 89%."},
+    {"q":"Trong lương 3P, bậc lương trong grade được quyết định bởi yếu tố nào?","o":["Position","Person (năng lực)","Performance","Thâm niên"],"a":1,"why":"P2 là năng lực cá nhân, thể hiện bằng bậc trong grade."},
+    {"q":"Khi đánh giá giá trị công việc, ta chấm cái gì?","o":["Người đang giữ vị trí","Vị trí công việc","Kết quả KPI","Mức lương hiện tại"],"a":1,"why":"Chấm vị trí, không chấm người."},
+    {"q":"KPI 'số ngày nộp báo cáo trễ' có chỉ tiêu 2, thực hiện 4. % hoàn thành là bao nhiêu?","o":["200%","50%","100%","0%"],"a":1,"why":"Chiều giảm: chỉ tiêu ÷ thực hiện = 2 ÷ 4 = 50%."},
+    {"q":"Nhân viên lương đã ở mức max của grade, đánh giá tốt. Nên làm gì?","o":["Tăng như mọi người","Giữ lương cơ bản, có thể thưởng một lần","Giảm lương","Chuyển sang grade thấp hơn"],"a":1,"why":"Người trên max được giữ lương (red circle), ghi nhận bằng thưởng một lần."}
+  ]</script></div>
+</article>

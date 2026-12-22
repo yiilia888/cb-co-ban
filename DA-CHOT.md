@@ -1,9 +1,9 @@
 # Newbie C&B: những gì đã chốt
 
-Cập nhật: 27/11/2026
+Cập nhật: 22/12/2026
 
 ## Mục tiêu
-Web tổng hợp kiến thức Compensation & Benefits cho người mới vào nghề ở Việt Nam. Đây là web tĩnh, đưa lên Vercel.
+Web học Excel bằng bài toán của nghề C&B: làm ngay trên bảng tính trong trang, chấm cả kết quả và công thức. Kèm lý thuyết Compensation & Benefits cho người mới vào nghề ở Việt Nam. Đây là web tĩnh, đưa lên Vercel.
 
 ## Nội dung
 - 7 phần, 35 bài học và 7 bài kiểm tra (mỗi phần 1 bài). Nội dung nằm trong `lessons/p1.html` … `lessons/p7.html`.
@@ -17,6 +17,16 @@ Web tổng hợp kiến thức Compensation & Benefits cho người mới vào n
 - 7 bộ đề Excel trong `files/`. Mỗi file có 2 sheet, "Đề bài" và "Kết quả", tổng cộng 946 công thức. Ô vàng là ô cần điền, dòng xanh lá là ví dụ làm sẵn, ô Kiểm tra báo "Khớp" khi làm đúng.
 - Công cụ: tính lương Gross – Net và từ điển 50 thuật ngữ Anh – Việt. Bảng văn bản luật đang áp dụng và sắp có hiệu lực.
 - Đã bỏ: trang Đề tổng hợp và trang Tài nguyên.
+
+## Phần học Excel
+- 18 bài học hàm (`#ham-1` … `#ham-18`) trong 5 chặng: Làm quen, Điều kiện, Tra cứu, Chữ và ngày, Tổng hợp. Mỗi bài có một bảng tính nhỏ.
+- 7 đề (`#de-1` … `#de-7`) lấy nguyên từ sheet Đề bài và Kết quả trong `files/`, mỗi đề 100 điểm.
+- Bảng tính viết riêng, không dùng thư viện ngoài, khoảng 80 hàm. Nhận cả dấu `;` lẫn dấu `,`, số hiện kiểu Việt Nam.
+- Cách chấm: mỗi ô 50% cho kết quả, 50% cho công thức. Công thức không so chữ với đáp án mà được tính lại trên số liệu đã đổi, nên viết cách khác vẫn đúng. Gõ thẳng đáp số được nửa điểm. Bài học hàm còn yêu cầu dùng hàm đang học hoặc hàm tương đương.
+- Đáp án chỉ mở sau khi chấm. Web ghi lại số nhóm đã xem đáp án.
+- Bài làm và điểm cao nhất lưu trong trình duyệt. Bản trên Claude lưu thêm theo tài khoản.
+- Sheet Đề bài của đề 03, 06, 07 có chữ "Tổng cộng" nằm đè lên ô vàng cần điền. Bản trên web đã chuyển chữ sang cột A, file xlsx chưa sửa.
+- Sửa đề trong file xlsx xong thì chạy `python3 cong-cu/xuat-de.py` để tạo lại `excel/de-*.json`.
 
 ## Số liệu luật dùng trên web (đến 27/11/2026)
 | Thông số | Giá trị | Căn cứ |
@@ -37,9 +47,9 @@ Web tổng hợp kiến thức Compensation & Benefits cho người mới vào n
 - Ý tưởng chủ đạo là phiếu lương và sổ lương: nền trắng lạnh, chữ màu mực xanh (#2440b3), màu đỏ con dấu (#c0262d) chỉ dùng cho logo và dấu "ĐÃ DUYỆT".
 - Font: Bricolage Grotesque cho tiêu đề, Be Vietnam Pro cho nội dung, JetBrains Mono cho con số, STIX Two Text cho công thức toán.
 - Có cả giao diện sáng và tối.
-- Trang chủ:
-  - Mở đầu bằng phiếu lương mẫu, các con số được tính trực tiếp từ công cụ.
-  - Bên dưới là dải 4 số liệu cần nhớ.
+- Trang chủ: phiếu lương mẫu là bảng tính làm thử được, tiếp theo là 18 bài học hàm rồi 7 đề.
+- Trang Lý thuyết C&B (`#ly-thuyet`, là trang chủ cũ):
+  - Mở đầu bằng dải 4 số liệu cần nhớ.
   - Chương trình học chia theo phần, mỗi phần thu gọn và mở ra được. Lần đầu vào trang chỉ Phần 1 mở sẵn, trình duyệt nhớ các phần đã mở.
   - Các bài con (1.1, 1.2…) thụt vào trong.
   - Cột phải có "Lộ trình 7 phần". Bấm vào một phần thì phần đó mở ra và trang cuộn tới đúng chỗ.
@@ -53,6 +63,9 @@ Web tổng hợp kiến thức Compensation & Benefits cho người mới vào n
 index.html        trang chính (giao diện, công cụ, điều hướng bằng #hash)
 lessons/p1..p7    nội dung bài học của từng phần, được trang chính tải về khi mở bài
 files/*.xlsx      7 bộ đề Excel
+excel/            phần học Excel: engine.js (tính công thức), grade.js (chấm),
+                  lessons.js (18 bài), sheet.js (bảng tính), app.js (các trang), de-*.json (7 đề)
+cong-cu/          xuat-de.py chuyển xlsx thành de-*.json
 ```
 Web: https://newbie-cb.vercel.app
 Bản xem trước trên Claude (riêng tư): https://claude.ai/artifact/85qAb12BTnmnvkgMnS1dXQ
